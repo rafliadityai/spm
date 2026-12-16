@@ -72,6 +72,26 @@ $bodyClass = trim(
     )
 );
 
+$headerScriptName = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+$headerUsesSwiper = !empty($pageUsesSwiper)
+    || $headerScriptName === 'index.php';
+$headerUsesAos = !empty($pageUsesAos)
+    || in_array($headerScriptName, [
+        'about.php',
+        'career.php',
+        'contact.php',
+        'index.php',
+        'news-detail.php',
+        'news.php',
+        'privacy.php',
+        'terms.php',
+    ], true)
+    || ($headerScriptName === 'product.php'
+        && !empty($product)
+        && empty($isFdrProduct)
+        && empty($isOsramProduct));
+$headerUsesVue = !empty($pageUsesVue);
+
 
 /*
 |------------------------------------------------------------------
@@ -516,24 +536,19 @@ $headerSafeFavicon =
     >
 
 
-    <!-- ======================================================
-         SWIPER
-    ======================================================= -->
+    <?php if ($headerUsesSwiper): ?>
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+        >
+    <?php endif; ?>
 
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    >
-
-
-    <!-- ======================================================
-         AOS
-    ======================================================= -->
-
-    <link
-        rel="stylesheet"
-        href="https://unpkg.com/aos@2.3.4/dist/aos.css"
-    >
+    <?php if ($headerUsesAos): ?>
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/aos@2.3.4/dist/aos.css"
+        >
+    <?php endif; ?>
 
 
     <!-- ======================================================
@@ -720,6 +735,7 @@ $headerSafeFavicon =
             'UTF-8'
         ); ?>"
 >
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
 
 <!-- Phase 16: oversized logo/tagline preloader removed. -->

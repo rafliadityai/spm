@@ -631,22 +631,13 @@ $tiktokUrl = trim(
 
 /*
 |--------------------------------------------------------------------------
-| EXTRA HEAD
-|--------------------------------------------------------------------------
-*/
-
-$extraHead = '
-<meta name="description" content="' .
-    e($pageDescription) .
-    '">
-';
-
-
-/*
-|--------------------------------------------------------------------------
 | HEADER
 |--------------------------------------------------------------------------
 */
+
+$pageUsesSwiper = !empty($banners)
+    || !empty($fdrPromoSlidesForRender)
+    || !empty($catalogTopBanners);
 
 require_once __DIR__ . '/includes/header.php';
 

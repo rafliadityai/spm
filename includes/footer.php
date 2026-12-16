@@ -981,8 +981,15 @@ try {
 <?php
 $spmMobileNavPath = basename((string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: 'index.php'));
 if ($spmMobileNavPath === '' || $spmMobileNavPath === '.') { $spmMobileNavPath = 'index.php'; }
+$spmMobileRequestPath = (string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?: '/');
+$spmMobileIsProductDetail = preg_match('~(?:^|/)produk/[^/]+/?$~', $spmMobileRequestPath) === 1;
 $spmMobileCartCount = function_exists('spm_ecom_cart_count') ? (int)spm_ecom_cart_count() : 0;
-$spmMobileNavActive = static function(array $paths) use ($spmMobileNavPath): string { return in_array($spmMobileNavPath, $paths, true) ? ' is-active' : ''; };
+$spmMobileNavActive = static function(array $paths) use ($spmMobileNavPath, $spmMobileIsProductDetail): string {
+    return in_array($spmMobileNavPath, $paths, true)
+        || ($spmMobileIsProductDetail && in_array('products.php', $paths, true))
+        ? ' is-active'
+        : '';
+};
 ?>
 <nav class="spm-mobile-bottom-nav" aria-label="Navigasi belanja mobile">
   <a class="<?= $spmMobileNavActive(['index.php']); ?>" href="<?= e(base_url('index.php')); ?>"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
@@ -992,31 +999,17 @@ $spmMobileNavActive = static function(array $paths) use ($spmMobileNavPath): str
   <a class="<?= $spmMobileNavActive(['account.php']); ?>" href="<?= e(base_url('account.php')); ?>"><i class="fa-regular fa-user" aria-hidden="true"></i><span>Akun</span></a>
 </nav>
 
-<!-- =======================================================
-     VUE.JS CDN
-======================================================== -->
+<?php if (!empty($headerUsesVue)): ?>
+    <script defer src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<?php endif; ?>
 
-<script
-    src="https://unpkg.com/vue@3/dist/vue.global.prod.js"
-></script>
+<?php if (!empty($headerUsesSwiper)): ?>
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<?php endif; ?>
 
-
-<!-- =======================================================
-     SWIPER JS
-======================================================== -->
-
-<script
-    src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
-></script>
-
-
-<!-- =======================================================
-     AOS JS
-======================================================== -->
-
-<script
-    src="https://unpkg.com/aos@2.3.4/dist/aos.js"
-></script>
+<?php if (!empty($headerUsesAos)): ?>
+    <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<?php endif; ?>
 
 
 <!-- =======================================================
@@ -1032,7 +1025,7 @@ $spmMobileNavActive = static function(array $paths) use ($spmMobileNavPath): str
     $footerAppScriptUrl .= (str_contains($footerAppScriptUrl, '?') ? '&' : '?')
         . 'v=' . rawurlencode($footerAppScriptVersion);
 ?>
-<script src="<?= e($footerAppScriptUrl); ?>"></script>
+<script defer src="<?= e($footerAppScriptUrl); ?>"></script>
 
 
 <!-- =======================================================

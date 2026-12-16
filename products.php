@@ -625,13 +625,15 @@ function products_page_url(
         );
 }
 
+$pageUsesSwiper = !empty($catalogTopBanners);
+
 include __DIR__ .
     '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 
 ?>
 
-<main>
+<main id="main-content">
 
     <!--
     |--------------------------------------------------------------------------

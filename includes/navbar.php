@@ -188,6 +188,17 @@ $navCurrentPath = basename(
         ?: 'index.php'
     )
 );
+$navRequestPath = (string)(
+    parse_url(
+        (string)($_SERVER['REQUEST_URI'] ?? '/'),
+        PHP_URL_PATH
+    )
+    ?: '/'
+);
+$navIsPrettyProductDetail = preg_match(
+    '~(?:^|/)produk/[^/]+/?$~',
+    $navRequestPath
+) === 1;
 
 
 if (
@@ -208,14 +219,12 @@ if (
 $navIsActive = static function (
     array $pages
 ) use (
-    $navCurrentPath
+    $navCurrentPath,
+    $navIsPrettyProductDetail
 ): bool {
 
-    return in_array(
-        $navCurrentPath,
-        $pages,
-        true
-    );
+    return in_array($navCurrentPath, $pages, true)
+        || ($navIsPrettyProductDetail && in_array('products.php', $pages, true));
 };
 
 

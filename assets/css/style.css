@@ -192,6 +192,11 @@ p {
     top: 20px;
 }
 
+*:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 3px;
+}
+
 
 /* =========================================================
    04. COMMON CONTAINER
