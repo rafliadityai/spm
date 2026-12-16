@@ -1,0 +1,30 @@
+STARPARTS UI/UX REFINEMENT — PHASE 25
+Tanggal: 3 Desember 2026
+
+STATIC CHECKS
+- PHP lint website/index.php: PASS
+- Node check untuk script update harga varian kartu produk: PASS
+- Semua aset logo/kategori fallback ditemukan di ZIP website asal: PASS
+- Banner WebP valid (1920x520 x3, 1920x430 x1): PASS
+- File seed SQL: memuat 3 homepage hero + 1 banner promo sekunder; idempotent insert guard: PASS
+- Kontrak cart.php diverifikasi terhadap source: action=add, variant_id, quantity, CSRF: PASS
+- ZIP CRC check: PASS setelah paket dikemas
+
+CHANGES SCOPED
+- website/index.php
+- website/assets/css/marketplace-refresh.css
+- website/uploads/banners/*.webp (4 aset baru)
+- website/database/phase25_uiux_banner_seed.sql
+
+NOT MODIFIED
+- order.starpartsmotor.com / central order server
+- AI chatbot source and data
+- RelayRouter / GPT-6 Sol / Fonnte config
+- SAP / Xendit / Biteship integration code
+- mobile bottom navigation markup and checkout flow
+
+NOT LIVE-TESTED
+- Import SQL pada database hosting
+- Visual rendering di browser beta/produksi dan perangkat HP fisik
+- Pengujian transaksi add-to-cart end-to-end di hosting
+- Akses langsung konten screenshot prnt.sc untuk iklan poin 5; halaman Lightshot tidak mengembalikan gambar yang bisa diperiksa

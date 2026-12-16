@@ -1,0 +1,1832 @@
+{
+  "source": {
+    "title": "FDR Size Recommendation Guide",
+    "revision": "Rev. 9",
+    "file_name": "FDR_Size Recom_Rev-9_GREY_A2_Print.pdf",
+    "pages": 1,
+    "source_of_truth": true,
+    "transcription_note": "Disalin dari tabel visual PDF yang dilampirkan. Ukuran standar ditulis persis sesuai urutan pada katalog; katalog tidak memberi label posisi depan/belakang atau tahun kendaraan."
+  },
+  "category_definitions": {
+    "function": "Komuter jarak dekat / jarak jauh, beban berat",
+    "lifestyle": "Motorcycle enthusiast, touring purpose",
+    "competition": "Racing purpose"
+  },
+  "product_line_legend": {
+    "FDR Reguler": "label merah pada katalog",
+    "FDR Ultimate": "label hitam pada katalog",
+    "FDR Champion": "label kuning pada katalog"
+  },
+  "series": [
+    {
+      "name": "FACIO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "GENZI",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "GENZI PRO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "FLEMMO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "CITY FORCE",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "FLEMINO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "SPARTAX",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "CITYGO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "FLEMMOPRO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "COSSAPRO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "CITY POWER",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "SPORT XR EVO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "SPORT ZEVO",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "SPORT XT",
+      "line": "FDR Reguler"
+    },
+    {
+      "name": "HOVER",
+      "line": "FDR Ultimate"
+    },
+    {
+      "name": "VELOGRIP",
+      "line": "FDR Ultimate"
+    },
+    {
+      "name": "BLAZE",
+      "line": "FDR Ultimate"
+    },
+    {
+      "name": "MAXTREME",
+      "line": "FDR Ultimate"
+    },
+    {
+      "name": "BLAZE MP ROAD",
+      "line": "FDR Ultimate"
+    },
+    {
+      "name": "BLAZE MP TOURER",
+      "line": "FDR Ultimate"
+    },
+    {
+      "name": "SPORT MP 27",
+      "line": "FDR Champion"
+    },
+    {
+      "name": "SPORT MP 76",
+      "line": "FDR Champion"
+    },
+    {
+      "name": "SPORT XR",
+      "line": "FDR Champion"
+    },
+    {
+      "name": "SPORT MP 57",
+      "line": "FDR Champion"
+    },
+    {
+      "name": "SPORT MP 96",
+      "line": "FDR Champion"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "honda_beat_110",
+      "make": "Honda",
+      "model": "Beat 110",
+      "standard_sizes": [
+        "80/90-14",
+        "90/90-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FACIO",
+          "GENZI",
+          "GENZI PRO",
+          "FLEMMO",
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Honda Beat 110",
+        "Beat 110",
+        "Honda Beat",
+        "Beat",
+        "Honda bit",
+        "Honda Beat Sporty",
+        "Beat Sporty",
+        "Honda Beat Sporty Series",
+        "Beat Sporty Series"
+      ],
+      "image_file": "honda-beat-sporty-series.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_spacy_125",
+      "make": "Honda",
+      "model": "Spacy 125",
+      "standard_sizes": [
+        "80/90-14",
+        "90/90-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FACIO",
+          "GENZI",
+          "GENZI PRO",
+          "FLEMMO",
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Honda Spacy 125",
+        "Spacy 125",
+        "Spacy"
+      ],
+      "image_file": "",
+      "fitment_positions_confirmed": false,
+      "position_labels": [
+        "Ukuran standar 1",
+        "Ukuran standar 2"
+      ],
+      "fitment_source": "Panduan FDR Rev. 9 (posisi belum diberi label)"
+    },
+    {
+      "id": "honda_beat_street",
+      "make": "Honda",
+      "model": "Beat Street",
+      "standard_sizes": [
+        "100/90-12",
+        "110/90-12"
+      ],
+      "recommendations": {
+        "function": [
+          "CITYGO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "VELOGRIP"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda Beat Street",
+        "Beat Street",
+        "Honda Beat",
+        "Beat",
+        "Honda bit"
+      ],
+      "image_file": "honda-beat-street.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_scoopy",
+      "make": "Honda",
+      "model": "Scoopy",
+      "standard_sizes": [
+        "100/90-12",
+        "110/90-12"
+      ],
+      "recommendations": {
+        "function": [
+          "CITYGO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "VELOGRIP"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda Scoopy",
+        "Scoopy",
+        "Scoopy 110",
+        "Scoopie",
+        "Scopy",
+        "Skupi",
+        "Scoopii",
+        "Scopi",
+        "Skopy",
+        "Scopii",
+        "Scupi",
+        "Skopi"
+      ],
+      "image_file": "honda-scoopy.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_genio_110",
+      "make": "Honda",
+      "model": "Genio 110",
+      "standard_sizes": [
+        "100/90-12",
+        "110/90-12"
+      ],
+      "recommendations": {
+        "function": [
+          "CITYGO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "VELOGRIP"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda Genio 110",
+        "Genio 110",
+        "Genio"
+      ],
+      "image_file": "honda-genio-110.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_vario_125",
+      "make": "Honda",
+      "model": "Vario 125",
+      "standard_sizes": [
+        "90/80-14",
+        "100/80-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FACIO",
+          "GENZI",
+          "GENZI PRO",
+          "FLEMMO",
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Honda Vario 125",
+        "Vario 125",
+        "Vario"
+      ],
+      "image_file": "honda-vario-125.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_vario_street",
+      "make": "Honda",
+      "model": "Vario Street",
+      "standard_sizes": [
+        "90/80-14",
+        "100/80-14"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Honda Vario Street",
+        "Vario Street",
+        "Vario",
+        "Honda Vario 125 Street",
+        "Vario 125 Street"
+      ],
+      "image_file": "honda-vario-street.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_vario_160",
+      "make": "Honda",
+      "model": "Vario 160",
+      "standard_sizes": [
+        "100/80-14",
+        "120/70-14"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76"
+        ]
+      },
+      "aliases": [
+        "Honda Vario 160",
+        "Vario 160",
+        "Vario"
+      ],
+      "image_file": "honda-vario-160.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_stylo_160",
+      "make": "Honda",
+      "model": "Stylo 160",
+      "standard_sizes": [
+        "110/90-12",
+        "130/80-12"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT ZEVO"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda Stylo 160",
+        "Stylo 160",
+        "Stylo"
+      ],
+      "image_file": "honda-stylo-160.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_adv_160",
+      "make": "Honda",
+      "model": "ADV 160",
+      "standard_sizes": [
+        "110/80-14",
+        "130/70-13"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "BLAZE MP ROAD"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda ADV 160",
+        "ADV 160",
+        "ADV"
+      ],
+      "image_file": "honda-adv-160.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_pcx_160",
+      "make": "Honda",
+      "model": "PCX 160",
+      "standard_sizes": [
+        "110/70-14",
+        "130/70-13"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "BLAZE MP ROAD"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda PCX 160",
+        "PCX 160",
+        "PCX"
+      ],
+      "image_file": "honda-pcx-160.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_forza_250",
+      "make": "Honda",
+      "model": "Forza 250",
+      "standard_sizes": [
+        "120/70-15",
+        "140/70-14"
+      ],
+      "recommendations": {
+        "function": [
+          "BLAZE MP TOURER"
+        ],
+        "lifestyle": [
+          "BLAZE MP TOURER"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda Forza 250",
+        "Forza 250",
+        "Forza"
+      ],
+      "image_file": "honda-forza-250.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_revo",
+      "make": "Honda",
+      "model": "Revo",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMMO",
+          "FLEMMOPRO",
+          "GENZI",
+          "GENZI PRO",
+          "SPARTAX",
+          "COSSAPRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT MP 57",
+          "SPORT MP 96"
+        ]
+      },
+      "aliases": [
+        "Honda Revo",
+        "Revo"
+      ],
+      "image_file": "honda-revo.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_blade",
+      "make": "Honda",
+      "model": "Blade",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMMO",
+          "FLEMMOPRO",
+          "GENZI",
+          "GENZI PRO",
+          "SPARTAX",
+          "COSSAPRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT MP 57",
+          "SPORT MP 96"
+        ]
+      },
+      "aliases": [
+        "Honda Blade",
+        "Blade"
+      ],
+      "image_file": "honda-blade.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_supra_x_125",
+      "make": "Honda",
+      "model": "Supra X 125",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMMO",
+          "FLEMMOPRO",
+          "GENZI",
+          "GENZI PRO",
+          "SPARTAX",
+          "COSSAPRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT MP 57",
+          "SPORT MP 96"
+        ]
+      },
+      "aliases": [
+        "Honda Supra X 125",
+        "Supra X 125",
+        "Supra X"
+      ],
+      "image_file": "honda-supra-x-125.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_sonic",
+      "make": "Honda",
+      "model": "Sonic",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMMO",
+          "FLEMMOPRO",
+          "GENZI",
+          "GENZI PRO",
+          "SPARTAX",
+          "COSSAPRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT MP 57",
+          "SPORT MP 96"
+        ]
+      },
+      "aliases": [
+        "Honda Sonic",
+        "Sonic"
+      ],
+      "image_file": "honda-sonic.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_gtr_150",
+      "make": "Honda",
+      "model": "GTR 150",
+      "standard_sizes": [
+        "90/80-17",
+        "120/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda GTR 150",
+        "GTR 150",
+        "GTR"
+      ],
+      "image_file": "honda-gtr-150.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_cb150_verza",
+      "make": "Honda",
+      "model": "CB150 Verza",
+      "standard_sizes": [
+        "80/100-17",
+        "100/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "FLEMMO",
+          "GENZI",
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda CB150 Verza",
+        "CB150 Verza",
+        "CB150 Verza",
+        "CB150"
+      ],
+      "image_file": "honda-cb150-verza.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_cb150x",
+      "make": "Honda",
+      "model": "CB150X",
+      "standard_sizes": [
+        "100/80-17",
+        "130/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda CB150X",
+        "CB150X",
+        "CB150"
+      ],
+      "image_file": "honda-cb150x.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_cb150r_streetfire",
+      "make": "Honda",
+      "model": "CB150R Streetfire",
+      "standard_sizes": [
+        "100/80-17",
+        "130/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda CB150R Streetfire",
+        "CB150R Streetfire",
+        "CB150R",
+        "CB150"
+      ],
+      "image_file": "honda-cb150r-streetfire.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_cbr150r",
+      "make": "Honda",
+      "model": "CBR150R",
+      "standard_sizes": [
+        "100/80-17",
+        "130/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda CBR150R",
+        "CBR150R",
+        "CBR 150R",
+        "CBR"
+      ],
+      "image_file": "honda-cbr150r.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "honda_cbr250r",
+      "make": "Honda",
+      "model": "CBR 250R",
+      "standard_sizes": [
+        "110/70-17",
+        "140/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Honda CBR 250R",
+        "CBR 250R",
+        "CBR250R",
+        "CBR"
+      ],
+      "image_file": "honda-cbr250r.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_mio_m3_125",
+      "make": "Yamaha",
+      "model": "Mio M3 125",
+      "standard_sizes": [
+        "70/90-14",
+        "80/90-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FACIO",
+          "GENZI",
+          "GENZI PRO",
+          "FLEMMO",
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Yamaha Mio M3 125",
+        "Mio M3 125",
+        "Mio M3",
+        "Mio"
+      ],
+      "image_file": "yamaha-mio-m3-125.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_xeon",
+      "make": "Yamaha",
+      "model": "Xeon",
+      "standard_sizes": [
+        "70/90-14",
+        "80/90-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FACIO",
+          "GENZI",
+          "GENZI PRO",
+          "FLEMMO",
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Yamaha Xeon",
+        "Xeon"
+      ],
+      "image_file": "yamaha-xeon.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_gear_125",
+      "make": "Yamaha",
+      "model": "Gear 125",
+      "standard_sizes": [
+        "80/80-14",
+        "100/70-14"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI",
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76"
+        ]
+      },
+      "aliases": [
+        "Yamaha Gear 125",
+        "Gear 125",
+        "Gear"
+      ],
+      "image_file": "yamaha-gear-125.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_x_ride",
+      "make": "Yamaha",
+      "model": "X-Ride",
+      "standard_sizes": [
+        "80/80-14",
+        "100/70-14"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI",
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76"
+        ]
+      },
+      "aliases": [
+        "Yamaha X-Ride",
+        "X-Ride",
+        "X Ride"
+      ],
+      "image_file": "yamaha-x-ride.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_fino_125",
+      "make": "Yamaha",
+      "model": "Fino 125",
+      "standard_sizes": [
+        "80/80-14",
+        "100/70-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FLEMMO",
+          "FLEMINO"
+        ],
+        "lifestyle": [
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Yamaha Fino 125",
+        "Fino 125",
+        "Fino"
+      ],
+      "image_file": "yamaha-fino-125.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_freego_125",
+      "make": "Yamaha",
+      "model": "Freego 125",
+      "standard_sizes": [
+        "100/90-12",
+        "110/90-12"
+      ],
+      "recommendations": {
+        "function": [
+          "CITYGO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "VELOGRIP"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha Freego 125",
+        "Freego 125",
+        "Freego"
+      ],
+      "image_file": "yamaha-freego-125.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_fazzio",
+      "make": "Yamaha",
+      "model": "Fazzio",
+      "standard_sizes": [
+        "110/70-12",
+        "110/70-12"
+      ],
+      "recommendations": {
+        "function": [
+          "CITYGO"
+        ],
+        "lifestyle": [
+          "SPORT ZEVO",
+          "VELOGRIP",
+          "SPORT XR EVO"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha Fazzio",
+        "Fazzio"
+      ],
+      "image_file": "yamaha-fazzio.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_grand_filano",
+      "make": "Yamaha",
+      "model": "Grand Filano",
+      "standard_sizes": [
+        "110/70-12",
+        "110/70-12"
+      ],
+      "recommendations": {
+        "function": [
+          "CITYGO"
+        ],
+        "lifestyle": [
+          "SPORT ZEVO",
+          "VELOGRIP",
+          "SPORT XR EVO"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha Grand Filano",
+        "Grand Filano",
+        "Filano",
+        "Yamaha Filano"
+      ],
+      "image_file": "yamaha-filano.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_lexi_lx_155",
+      "make": "Yamaha",
+      "model": "Lexi LX 155",
+      "standard_sizes": [
+        "90/90-14",
+        "100/90-14"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI",
+          "GENZI PRO",
+          "FLEMINO",
+          "FLEMMO"
+        ],
+        "lifestyle": [
+          "SPORT ZEVO",
+          "HOVER",
+          "SPORT XR EVO"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Yamaha Lexi LX 155",
+        "Lexi LX 155",
+        "Lexi"
+      ],
+      "image_file": "yamaha-lexi-lx-155.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_aerox",
+      "make": "Yamaha",
+      "model": "Aerox",
+      "standard_sizes": [
+        "110/80-14",
+        "140/70-14"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha Aerox",
+        "Aerox",
+        "Yamaha Aerox Series",
+        "Aerox Series"
+      ],
+      "image_file": "yamaha-aerox-series.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_nmax_155",
+      "make": "Yamaha",
+      "model": "NMAX 155",
+      "standard_sizes": [
+        "110/70-13",
+        "130/70-13"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "VELOGRIP",
+          "BLAZE MP ROAD"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha NMAX 155",
+        "NMAX 155",
+        "NMAX",
+        "Yamaha NMAX Series",
+        "NMAX Series",
+        "N-Max",
+        "N Max",
+        "N Mex",
+        "En Mex",
+        "Nmex",
+        "Enmax",
+        "Yamaha N-Max",
+        "Yamaha N Max"
+      ],
+      "image_file": "yamaha-nmax-series.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_xmax_250",
+      "make": "Yamaha",
+      "model": "XMAX 250",
+      "standard_sizes": [
+        "120/70-15",
+        "140/70-14"
+      ],
+      "recommendations": {
+        "function": [
+          "BLAZE MP TOURER"
+        ],
+        "lifestyle": [
+          "BLAZE MP TOURER"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha XMAX 250",
+        "XMAX 250",
+        "XMAX"
+      ],
+      "image_file": "yamaha-xmax-250.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_vega_force",
+      "make": "Yamaha",
+      "model": "Vega Force",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMMO",
+          "FLEMMOPRO",
+          "GENZI",
+          "GENZI PRO",
+          "SPARTAX",
+          "COSSAPRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT MP 57",
+          "SPORT MP 96"
+        ]
+      },
+      "aliases": [
+        "Yamaha Vega Force",
+        "Vega Force"
+      ],
+      "image_file": "yamaha-vega-force.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_jupiter_z1",
+      "make": "Yamaha",
+      "model": "Jupiter Z1",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMMO",
+          "FLEMMOPRO",
+          "GENZI",
+          "GENZI PRO",
+          "SPARTAX",
+          "COSSAPRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT MP 57",
+          "SPORT MP 96"
+        ]
+      },
+      "aliases": [
+        "Yamaha Jupiter Z1",
+        "Jupiter Z1"
+      ],
+      "image_file": "yamaha-jupiter-z1.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_mx_king",
+      "make": "Yamaha",
+      "model": "MX King",
+      "standard_sizes": [
+        "90/80-17",
+        "120/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha MX King",
+        "MX King"
+      ],
+      "image_file": "yamaha-mx-king.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_rx_king",
+      "make": "Yamaha",
+      "model": "RX King",
+      "standard_sizes": [
+        "2.75-18",
+        "3.00-18"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY POWER",
+          "FLEMMO"
+        ],
+        "lifestyle": [
+          "SPORT XT"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha RX King",
+        "RX King"
+      ],
+      "image_file": "yamaha-rx-king.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_vixion_155",
+      "make": "Yamaha",
+      "model": "Vixion 155",
+      "standard_sizes": [
+        "90/80-17",
+        "130/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha Vixion 155",
+        "Vixion 155",
+        "Vixion"
+      ],
+      "image_file": "yamaha-vixion-155.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_xsr_155",
+      "make": "Yamaha",
+      "model": "XSR 155",
+      "standard_sizes": [
+        "110/70-17",
+        "140/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha XSR 155",
+        "XSR 155",
+        "XSR"
+      ],
+      "image_file": "yamaha-xsr-155.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "yamaha_r_15",
+      "make": "Yamaha",
+      "model": "R 15",
+      "standard_sizes": [
+        "100/80-17",
+        "140/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "SPORT XR EVO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE",
+          "MAXTREME"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Yamaha R 15",
+        "R 15",
+        "R15"
+      ],
+      "image_file": "yamaha-r-15.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "suzuki_nex_series",
+      "make": "Suzuki",
+      "model": "NEX series",
+      "standard_sizes": [
+        "80/90-14",
+        "90/90-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FACIO",
+          "GENZI",
+          "GENZI PRO",
+          "FLEMMO",
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Suzuki NEX series",
+        "NEX series",
+        "NEX"
+      ],
+      "image_file": "suzuki-nex-series.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "suzuki_address_f1",
+      "make": "Suzuki",
+      "model": "Address F1",
+      "standard_sizes": [
+        "80/90-14",
+        "90/90-14"
+      ],
+      "recommendations": {
+        "function": [
+          "FACIO",
+          "GENZI",
+          "GENZI PRO",
+          "FLEMMO",
+          "CITY FORCE",
+          "FLEMINO",
+          "SPARTAX"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "SPORT ZEVO",
+          "HOVER"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76",
+          "SPORT XR"
+        ]
+      },
+      "aliases": [
+        "Suzuki Address F1",
+        "Address F1",
+        "Address"
+      ],
+      "image_file": "suzuki-address-f1.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "suzuki_smash_titan",
+      "make": "Suzuki",
+      "model": "Smash Titan",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY FORCE",
+          "FLEMMO",
+          "FLEMMOPRO"
+        ],
+        "lifestyle": [
+          "SPORT XR EVO",
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 27",
+          "SPORT MP 76"
+        ]
+      },
+      "aliases": [
+        "Suzuki Smash Titan",
+        "Smash Titan",
+        "Smash"
+      ],
+      "image_file": "suzuki-smash-titan.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "suzuki_satria_f150",
+      "make": "Suzuki",
+      "model": "Satria F 150",
+      "standard_sizes": [
+        "70/90-17",
+        "80/90-17"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI",
+          "GENZI PRO",
+          "SPARTAX",
+          "COSSAPRO"
+        ],
+        "lifestyle": [
+          "BLAZE"
+        ],
+        "competition": [
+          "SPORT MP 57",
+          "SPORT MP 96"
+        ]
+      },
+      "aliases": [
+        "Suzuki Satria F 150",
+        "Satria F 150",
+        "Satria F150",
+        "Satria"
+      ],
+      "image_file": "suzuki-satria-f150.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "suzuki_thunder_125",
+      "make": "Suzuki",
+      "model": "Thunder 125",
+      "standard_sizes": [
+        "80/90-18",
+        "90/90-18"
+      ],
+      "recommendations": {
+        "function": [
+          "CITY POWER",
+          "FLEMMO"
+        ],
+        "lifestyle": [
+          "SPORT XT"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Suzuki Thunder 125",
+        "Thunder 125",
+        "Thunder"
+      ],
+      "image_file": "suzuki-thunder-125.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "suzuki_gsx_s150",
+      "make": "Suzuki",
+      "model": "GSX S150",
+      "standard_sizes": [
+        "90/80-17",
+        "130/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "BLAZE",
+          "MAXTREME",
+          "SPORT XR EVO"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Suzuki GSX S150",
+        "GSX S150",
+        "GSXS150",
+        "GSX"
+      ],
+      "image_file": "suzuki-gsx-s150.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    },
+    {
+      "id": "suzuki_gsx_r150",
+      "make": "Suzuki",
+      "model": "GSX R150",
+      "standard_sizes": [
+        "90/80-17",
+        "130/70-17"
+      ],
+      "recommendations": {
+        "function": [
+          "GENZI PRO"
+        ],
+        "lifestyle": [
+          "BLAZE",
+          "MAXTREME",
+          "SPORT XR EVO"
+        ],
+        "competition": []
+      },
+      "aliases": [
+        "Suzuki GSX R150",
+        "GSX R150",
+        "GSXR150",
+        "GSX"
+      ],
+      "image_file": "suzuki-gsx-r150.jpg",
+      "fitment_positions_confirmed": true,
+      "position_labels": [
+        "Ban depan",
+        "Ban belakang"
+      ],
+      "fitment_source": "Poster rekomendasi motor Starparts"
+    }
+  ]
+}

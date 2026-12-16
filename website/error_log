@@ -1,0 +1,5 @@
+[11-Dec-2026 00:41:40 UTC] PHP Warning:  require_once(/home/strprtsmtr01/public_html/website/config.php): Failed to open stream: No such file or directory in /home/strprtsmtr01/public_html/website/index.php on line 10
+[11-Dec-2026 00:41:40 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/strprtsmtr01/public_html/website/config.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/strprtsmtr01/public_html/website/index.php:10
+Stack trace:
+#0 {main}
+  thrown in /home/strprtsmtr01/public_html/website/index.php on line 10
