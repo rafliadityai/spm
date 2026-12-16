@@ -828,6 +828,53 @@ if (!function_exists('get_setting')) {
 }
 
 
+if (!function_exists('get_efo_gallery_items')) {
+    function get_efo_gallery_items(): array
+    {
+        $stored = trim((string) get_setting('efo_gallery_items', ''));
+        if ($stored !== '') {
+            $decoded = json_decode($stored, true);
+            if (is_array($decoded)) {
+                $items = [];
+                foreach ($decoded as $item) {
+                    if (!is_array($item)) {
+                        continue;
+                    }
+
+                    $path = trim((string) ($item['path'] ?? ''));
+                    if ($path === '') {
+                        continue;
+                    }
+
+                    $items[] = [
+                        'path' => $path,
+                        'caption' => trim((string) ($item['caption'] ?? '')),
+                    ];
+                }
+
+                return $items;
+            }
+        }
+
+        $legacyItems = [
+            [
+                'path' => trim((string) get_setting('efo_exterior_image', 'uploads/general/gedung-star-parts-motor.webp')),
+                'caption' => trim((string) get_setting('efo_exterior_caption', 'Tampak luar gerai EFO.')),
+            ],
+            [
+                'path' => trim((string) get_setting('efo_interior_image', 'uploads/general/IMG_0690.jpg.webp')),
+                'caption' => trim((string) get_setting('efo_interior_caption', 'Area display ban di dalam EFO.')),
+            ],
+        ];
+
+        return array_values(array_filter(
+            $legacyItems,
+            static fn(array $item): bool => $item['path'] !== ''
+        ));
+    }
+}
+
+
 /*
 |--------------------------------------------------------------------------
 | GET MENU
@@ -2149,7 +2196,7 @@ if (!function_exists('upload_image')) {
 
             return [
                 'success' => false,
-                'message' => 'Ukuran gambar maksimal 5 MB.'
+                'message' => 'Ukuran gambar maksimal 10 MB.'
             ];
         }
 

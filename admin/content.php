@@ -335,8 +335,6 @@ if (is_post()) {
                     ['key' => 'efo_story_content', 'field' => 'efo_story_content', 'type' => 'textarea'],
                     ['key' => 'efo_gallery_heading', 'field' => 'efo_gallery_heading', 'type' => 'text'],
                     ['key' => 'efo_gallery_description', 'field' => 'efo_gallery_description', 'type' => 'textarea'],
-                    ['key' => 'efo_exterior_caption', 'field' => 'efo_exterior_caption', 'type' => 'text'],
-                    ['key' => 'efo_interior_caption', 'field' => 'efo_interior_caption', 'type' => 'text'],
                     ['key' => 'efo_address', 'field' => 'efo_address', 'type' => 'text'],
                     ['key' => 'efo_latitude', 'field' => 'efo_latitude', 'type' => 'number'],
                     ['key' => 'efo_longitude', 'field' => 'efo_longitude', 'type' => 'number'],
@@ -436,6 +434,78 @@ if (is_post()) {
                 content_delete_local_file($current);
                 content_setting_save($pdo, $imageField['key'], $selected, 'image');
             }
+        }
+
+        if ($postedSection === 'efo') {
+            $galleryItems = get_efo_gallery_items();
+            $postedCaptions = $_POST['efo_gallery_captions'] ?? [];
+            $postedRemovals = $_POST['efo_gallery_remove'] ?? [];
+            if (!is_array($postedCaptions) || !is_array($postedRemovals)) {
+                throw new RuntimeException('Data galeri EFO tidak valid.');
+            }
+
+            $removeIndexes = [];
+            foreach ($postedRemovals as $postedIndex) {
+                $index = filter_var($postedIndex, FILTER_VALIDATE_INT);
+                if ($index === false || $index < 0 || !array_key_exists($index, $galleryItems)) {
+                    throw new RuntimeException('Pilihan foto galeri EFO tidak valid.');
+                }
+                $removeIndexes[$index] = true;
+            }
+
+            $updatedGalleryItems = [];
+            foreach ($galleryItems as $index => $item) {
+                if (isset($removeIndexes[$index])) {
+                    continue;
+                }
+
+                $caption = $postedCaptions[$index] ?? $item['caption'];
+                if (!is_string($caption)) {
+                    throw new RuntimeException('Caption foto galeri EFO tidak valid.');
+                }
+                $updatedGalleryItems[] = [
+                    'path' => $item['path'],
+                    'caption' => mb_substr(trim($caption), 0, 255),
+                ];
+            }
+
+            $galleryUploads = $_FILES['efo_gallery_uploads'] ?? null;
+            if ($galleryUploads !== null) {
+                if (!is_array($galleryUploads['name'] ?? null)) {
+                    throw new RuntimeException('Data upload foto galeri EFO tidak valid.');
+                }
+
+                foreach ($galleryUploads['name'] as $index => $filename) {
+                    $file = [
+                        'name' => (string) $filename,
+                        'type' => (string) ($galleryUploads['type'][$index] ?? ''),
+                        'tmp_name' => (string) ($galleryUploads['tmp_name'][$index] ?? ''),
+                        'error' => (int) ($galleryUploads['error'][$index] ?? UPLOAD_ERR_NO_FILE),
+                        'size' => (int) ($galleryUploads['size'][$index] ?? 0),
+                    ];
+                    if ($file['error'] === UPLOAD_ERR_NO_FILE) {
+                        continue;
+                    }
+
+                    $upload = upload_image($file, 'images');
+                    if (!$upload['success']) {
+                        throw new RuntimeException($upload['message'] ?: 'Upload foto galeri EFO gagal.');
+                    }
+
+                    $caption = pathinfo($file['name'], PATHINFO_FILENAME);
+                    $caption = preg_replace('/[_-]+/u', ' ', $caption) ?? $caption;
+                    $updatedGalleryItems[] = [
+                        'path' => (string) $upload['path'],
+                        'caption' => mb_substr(trim($caption) ?: 'Suasana gerai EFO', 0, 255),
+                    ];
+                }
+            }
+
+            $galleryJson = json_encode($updatedGalleryItems, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            if (!is_string($galleryJson)) {
+                throw new RuntimeException('Daftar foto galeri EFO gagal diproses.');
+            }
+            content_setting_save($pdo, 'efo_gallery_items', $galleryJson, 'text');
         }
 
         if ($postedSection === 'home') {
@@ -601,8 +671,7 @@ function content_value(string $key, string $default = ''): string
 }
 
 $aboutImage = content_value('about_image');
-$efoExteriorImage = content_value('efo_exterior_image', 'uploads/general/gedung-star-parts-motor.webp');
-$efoInteriorImage = content_value('efo_interior_image', 'uploads/general/IMG_0690.jpg.webp');
+$efoGalleryItems = get_efo_gallery_items();
 $efoLocation = [];
 try {
     $efoLocation = get_locations(true)[0] ?? [];
@@ -700,6 +769,7 @@ function content_admin_active(string $name, string $section): string
         .form-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding-top:6px}.btn{border:0;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:var(--red-dark)}.btn-light{background:#f5f5f7;color:#333}.btn-outline{background:#fff;border:1px solid var(--border);color:#333}
         .subhead{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#777;font-weight:900;margin:24px 0 12px;padding-top:19px;border-top:1px solid var(--border)}.subhead:first-child{margin-top:0;padding-top:0;border-top:0}
         .image-box{border:1px dashed #d7d7de;border-radius:12px;padding:12px;background:#fafafd}.image-preview{width:100%;max-height:270px;display:block;object-fit:contain;background:linear-gradient(45deg,#fafafa 25%,#f2f2f2 25%,#f2f2f2 50%,#fafafa 50%,#fafafa 75%,#f2f2f2 75%);background-size:18px 18px;border-radius:9px}.image-empty{height:150px;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px}.file-input{display:block;width:100%;font-size:11px;margin-top:9px}.check{display:flex;gap:8px;align-items:center;font-size:11px;color:#666;margin-top:8px}
+        .efo-gallery-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0 18px}.efo-gallery-admin-card{min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#fff}.efo-gallery-admin-card>img{display:block;width:100%;height:150px;object-fit:cover;background:#f1f2f4}.efo-gallery-admin-meta{padding:12px}.efo-gallery-admin-meta>strong{display:block;margin-bottom:10px;font-size:11px}.efo-gallery-admin-meta>label:not(.check){display:block;margin-bottom:5px;font-size:10px;font-weight:800}.efo-gallery-admin-meta .form-control{font-size:11px}.efo-gallery-admin-note{margin:0 0 12px;color:#666;font-size:11px;line-height:1.55}.efo-gallery-upload-count{margin-top:7px;color:#666;font-size:10px}
         .audit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.audit-item{background:#fafafa;border:1px solid var(--border);border-radius:12px;padding:14px}.audit-item strong{display:block;font-size:20px}.audit-item span{display:block;margin-top:4px;font-size:11px;font-weight:800}.audit-item small{display:block;margin-top:5px;color:#888;font-size:10px}.manage-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.manage-link{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--border);padding:8px 10px;border-radius:9px;font-size:11px;font-weight:800;background:#fff}.manage-link:hover{border-color:#d8d8de}.tip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}.tip{background:#fafafa;border:1px solid var(--border);border-radius:11px;padding:12px}.tip strong{display:block;font-size:11px;margin-bottom:5px}.tip span{font-size:10px;color:#777;line-height:1.45}
         .status-note{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#666}.dot{width:7px;height:7px;border-radius:50%;background:#1d9b52;display:inline-block}
         @media (max-width:1100px){.page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tip-grid{grid-template-columns:1fr}.col-8,.col-6,.col-4{grid-column:span 12}}
@@ -849,14 +919,35 @@ function content_admin_active(string $name, string $section): string
                             <div class="form-group col-6"><label>Judul Cerita</label><input class="form-control" name="efo_story_heading" maxlength="255" value="<?= e(content_value('efo_story_heading', 'Toko retail untuk kebutuhan otomotifmu')); ?>"></div>
                             <div class="form-group col-12"><label>Isi Cerita</label><textarea class="form-control" name="efo_story_content" maxlength="5000"><?= e(content_value('efo_story_content', "EFO adalah toko retail Star Parts Motor yang melayani pelanggan di Bandung. Di gerai ini, pelanggan dapat melihat pilihan ban FDR secara langsung.\n\nJika memesan melalui e-commerce website ini, pembayaran pesanan saat ini dilakukan tunai di EFO.")); ?></textarea><div class="small-help">Pisahkan paragraf dengan satu baris kosong.</div></div>
                         </div>
-                        <div class="subhead">Galeri Foto</div>
+                        <div class="subhead">Slideshow dan Galeri Foto</div>
                         <div class="grid">
                             <div class="form-group col-6"><label>Judul Galeri</label><input class="form-control" name="efo_gallery_heading" maxlength="255" value="<?= e(content_value('efo_gallery_heading', 'Galeri EFO')); ?>"></div>
                             <div class="form-group col-6"><label>Deskripsi Galeri</label><textarea class="form-control" name="efo_gallery_description" maxlength="500"><?= e(content_value('efo_gallery_description', 'Lihat tampak luar gerai dan area display produk EFO.')); ?></textarea></div>
-                            <div class="form-group col-6"><label>Foto Tampak Luar</label><div class="image-box"><?php if ($efoExteriorImage !== ''): ?><img class="image-preview" src="<?= e(media_url($efoExteriorImage)); ?>" alt="Foto tampak luar EFO"><label class="check"><input type="checkbox" name="remove_efo_exterior_image"> Hapus foto saat simpan</label><?php else: ?><div class="image-empty">Belum ada foto</div><?php endif; ?><input class="file-input" type="file" name="efo_exterior_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Unggah foto baru atau pilih dari Media Library.</div></div></div>
-                            <div class="form-group col-6"><label>Foto Bagian Dalam</label><div class="image-box"><?php if ($efoInteriorImage !== ''): ?><img class="image-preview" src="<?= e(media_url($efoInteriorImage)); ?>" alt="Foto bagian dalam EFO"><label class="check"><input type="checkbox" name="remove_efo_interior_image"> Hapus foto saat simpan</label><?php else: ?><div class="image-empty">Belum ada foto</div><?php endif; ?><input class="file-input" type="file" name="efo_interior_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Unggah foto baru atau pilih dari Media Library.</div></div></div>
-                            <div class="form-group col-6"><label>Caption Foto Luar</label><input class="form-control" name="efo_exterior_caption" maxlength="255" value="<?= e(content_value('efo_exterior_caption', 'Tampak luar gerai EFO.')); ?>"></div>
-                            <div class="form-group col-6"><label>Caption Foto Dalam</label><input class="form-control" name="efo_interior_caption" maxlength="255" value="<?= e(content_value('efo_interior_caption', 'Area display ban di dalam EFO.')); ?>"></div>
+                            <div class="form-group col-12">
+                                <p class="efo-gallery-admin-note">Foto yang tersimpan akan tampil sebagai slideshow di bagian atas halaman EFO dan sebagai galeri di bawahnya. Tambahkan beberapa foto sekaligus; foto baru akan ditambahkan ke akhir urutan. Menghapus foto di sini hanya mengeluarkannya dari halaman, file aslinya tetap ada di Media Library.</p>
+                                <?php if ($efoGalleryItems): ?>
+                                    <div class="efo-gallery-admin-grid">
+                                        <?php foreach ($efoGalleryItems as $galleryIndex => $galleryItem): ?>
+                                            <?php $galleryCaption = (string) ($galleryItem['caption'] ?? ''); ?>
+                                            <article class="efo-gallery-admin-card">
+                                                <img src="<?= e(media_url((string) $galleryItem['path'])); ?>" alt="<?= e($galleryCaption !== '' ? $galleryCaption : 'Foto gerai EFO'); ?>" loading="lazy">
+                                                <div class="efo-gallery-admin-meta">
+                                                    <strong>Foto <?= (int) $galleryIndex + 1; ?></strong>
+                                                    <label for="efo-gallery-caption-<?= (int) $galleryIndex; ?>">Caption</label>
+                                                    <input class="form-control" id="efo-gallery-caption-<?= (int) $galleryIndex; ?>" name="efo_gallery_captions[<?= (int) $galleryIndex; ?>]" maxlength="255" value="<?= e($galleryCaption); ?>">
+                                                    <label class="check"><input type="checkbox" name="efo_gallery_remove[]" value="<?= (int) $galleryIndex; ?>"> Hapus dari halaman EFO</label>
+                                                </div>
+                                            </article>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="image-empty">Belum ada foto galeri.</div>
+                                <?php endif; ?>
+                                <label for="efo-gallery-uploads" style="display:block;margin-top:12px;font-size:11px;font-weight:800">Tambah foto ke slideshow dan galeri</label>
+                                <input class="file-input efo-gallery-upload-input" id="efo-gallery-uploads" type="file" name="efo_gallery_uploads[]" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+                                <div class="efo-gallery-upload-count" data-efo-upload-count>Belum ada foto baru dipilih.</div>
+                                <div class="small-help">Pilih satu atau beberapa foto JPEG, PNG, WebP, atau GIF. Maksimal 10 MB per foto.</div>
+                            </div>
                         </div>
                         <div class="subhead">Alamat dan Peta</div>
                         <div class="grid">
@@ -941,6 +1032,16 @@ function content_admin_active(string $name, string $section): string
 <script>
 document.querySelectorAll('input[type=file]').forEach(function(input){
     input.addEventListener('change', function(){
+        if (input.matches('.efo-gallery-upload-input')) {
+            const count = document.querySelector('[data-efo-upload-count]');
+            const files = input.files ? input.files.length : 0;
+            if (count) {
+                count.textContent = files === 0
+                    ? 'Belum ada foto baru dipilih.'
+                    : files + ' foto siap ditambahkan.';
+            }
+            return;
+        }
         const file = input.files && input.files[0];
         if (!file || !file.type.startsWith('image/')) return;
         const reader = new FileReader();
