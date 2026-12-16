@@ -102,28 +102,16 @@ $address = trim(
     )
 );
 
-$aboutTitle = trim(
-    (string) get_setting(
-        'about_title',
-        'Mitra Distribusi Otomotif untuk Kebutuhan Bisnis Anda'
-    )
-);
-if ($aboutTitle === '') { $aboutTitle = 'Mitra Distribusi Otomotif untuk Kebutuhan Bisnis Anda'; }
-
-$aboutContent = trim(
-    (string) get_setting(
-        'about_content',
-        ''
-    )
-);
-
-$aboutImage = trim(
-    (string) get_setting(
-        'about_image',
-        ''
-    )
-);
-if ($aboutImage === '') { $aboutImage = 'uploads/general/gedung-star-parts-motor.webp'; }
+$aboutData = get_shared_about_content();
+$aboutTitle = $aboutData['title'];
+$aboutContent = $aboutData['content'];
+$aboutImage = $aboutData['image'];
+$vision = $aboutData['vision'];
+$mission = $aboutData['mission'];
+$historyTitle = $aboutData['history_title'];
+$historyContent = $aboutData['history_content'];
+$commitmentTitle = $aboutData['commitment_title'];
+$commitmentContent = $aboutData['commitment_content'];
 
 $heroTitle = trim(
     (string) get_setting(
@@ -155,21 +143,6 @@ $heroButtonUrl = trim(
         'products.php'
     )
 );
-
-$vision = trim(
-    (string) get_setting(
-        'vision',
-        ''
-    )
-);
-
-$mission = trim(
-    (string) get_setting(
-        'mission',
-        ''
-    )
-);
-
 
 /*
 |--------------------------------------------------------------------------
@@ -520,21 +493,6 @@ try {
 
     $companyStats =
         get_company_stats();
-
-    // Content Center can update the displayed numbers while the existing
-    // company_stats table remains the source for labels/order/icons.
-    $statSettingKeys = [
-        'stat_years',
-        'stat_partners',
-        'stat_products',
-        'stat_regions',
-    ];
-    foreach ($statSettingKeys as $statIndex => $statKey) {
-        $statOverride = trim((string) get_setting($statKey, ''));
-        if ($statOverride !== '' && isset($companyStats[$statIndex])) {
-            $companyStats[$statIndex]['number_value'] = $statOverride;
-        }
-    }
 
 } catch (Throwable $e) {
 
@@ -2133,7 +2091,24 @@ require_once __DIR__ . '/includes/navbar.php';
 
 
 <!-- =======================================================
-     WHY US
+     COMPANY HISTORY
+======================================================== -->
+
+<section class="section section-white">
+    <div class="container">
+        <div class="about-grid">
+            <div data-aos="fade-right">
+                <div class="section-kicker">PERKEMBANGAN KAMI</div>
+                <h2 class="section-title" style="margin-left:0;"><?= e($historyTitle); ?></h2>
+                <div class="about-text"><?= $historyContent; ?></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- =======================================================
+     COMMITMENT
 ======================================================== -->
 
 <section
@@ -2150,24 +2125,19 @@ require_once __DIR__ . '/includes/navbar.php';
             <div
                 class="section-kicker"
             >
-                MENGAPA KAMI
+                KOMITMEN
             </div>
 
             <h2
                 class="section-title"
             >
-                Partner Distribusi yang
-                <span>
-                    Siap Mendukung Bisnis Anda
-                </span>
+                <?= e($commitmentTitle); ?>
             </h2>
 
             <p
                 class="section-description"
             >
-                Kami mengutamakan kualitas produk,
-                kecepatan pelayanan dan hubungan bisnis
-                jangka panjang dengan setiap partner.
+                <?= e(excerpt(strip_tags($commitmentContent), 220)); ?>
             </p>
 
         </div>
@@ -2194,14 +2164,14 @@ require_once __DIR__ . '/includes/navbar.php';
                 <h3
                     class="feature-title"
                 >
-                    Jaringan Distribusi
+                    Kualitas
                 </h3>
 
                 <p
                     class="feature-description"
                 >
-                    Sistem distribusi yang dirancang
-                    untuk mendukung kebutuhan partner
+                    Mengutamakan produk dan proses
+                    yang mendukung kebutuhan partner
                     secara konsisten.
                 </p>
 
@@ -2225,14 +2195,15 @@ require_once __DIR__ . '/includes/navbar.php';
                 <h3
                     class="feature-title"
                 >
-                    Produk Berkualitas
+                    Distribusi
                 </h3>
 
                 <p
                     class="feature-description"
                 >
-                    Mendukung kebutuhan otomotif dengan
-                    produk yang terkurasi dan terpercaya.
+                    Mendukung pergerakan produk dengan
+                    proses operasional yang terstruktur
+                    dan efisien.
                 </p>
 
             </article>
@@ -2255,14 +2226,14 @@ require_once __DIR__ . '/includes/navbar.php';
                 <h3
                     class="feature-title"
                 >
-                    Operasional Profesional
+                    Pelayanan
                 </h3>
 
                 <p
                     class="feature-description"
                 >
-                    Proses operasional dan distribusi
-                    yang mengutamakan ketepatan dan efisiensi.
+                    Memberikan komunikasi dan pelayanan
+                    yang responsif kepada setiap partner.
                 </p>
 
             </article>
@@ -2285,14 +2256,14 @@ require_once __DIR__ . '/includes/navbar.php';
                 <h3
                     class="feature-title"
                 >
-                    Kemitraan Jangka Panjang
+                    Kemitraan
                 </h3>
 
                 <p
                     class="feature-description"
                 >
-                    Membangun kerja sama yang saling
-                    menguntungkan dan berkelanjutan.
+                    Membangun hubungan bisnis yang
+                    saling menguntungkan dan berkelanjutan.
                 </p>
 
             </article>

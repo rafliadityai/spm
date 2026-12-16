@@ -73,86 +73,16 @@ if ($siteDescription === '') { $siteDescription = 'PT Star Parts Motor menghadir
 |--------------------------------------------------------------------------
 */
 
-$aboutTitle = trim(
-    (string) get_setting(
-        'about_title',
-        'Mitra Distribusi Otomotif untuk Kebutuhan Bisnis Anda'
-    )
-);
-if ($aboutTitle === '') { $aboutTitle = 'Mitra Distribusi Otomotif untuk Kebutuhan Bisnis Anda'; }
-
-$aboutContent = trim(
-    (string) get_setting(
-        'about_content',
-        ''
-    )
-);
-if ($aboutContent === '') {
-    $aboutContent = '<p>PT Star Parts Motor berfokus pada penyediaan informasi produk otomotif dan dukungan distribusi bagi pelanggan, retailer, dealer, serta mitra bisnis.</p><p>Melalui katalog produk dan kanal komunikasi yang tersedia, kami membantu calon pelanggan mendapatkan informasi awal sebelum melakukan pemesanan atau menjajaki kerja sama.</p>';
-}
-
-$aboutImage = trim(
-    (string) get_setting(
-        'about_image',
-        ''
-    )
-);
-if ($aboutImage === '') { $aboutImage = 'uploads/general/gedung-star-parts-motor.webp'; }
-
-$vision = trim(
-    (string) get_setting(
-        'vision',
-        ''
-    )
-);
-
-$mission = trim(
-    (string) get_setting(
-        'mission',
-        ''
-    )
-);
-
-
-/*
-|--------------------------------------------------------------------------
-| ADDITIONAL CONTENT
-|--------------------------------------------------------------------------
-*/
-
-$historyTitle = trim(
-    (string) get_setting(
-        'about_history_title',
-        'Membangun Distribusi yang Berkelanjutan'
-    )
-);
-
-$historyContent = trim(
-    (string) get_setting(
-        'about_history_content',
-        ''
-    )
-);
-if ($historyContent === '') {
-    $historyContent = '<p>Kami terus membangun informasi produk yang mudah dijelajahi dan komunikasi yang jelas untuk mendukung kebutuhan otomotif pelanggan serta mitra bisnis.</p>';
-}
-
-$commitmentTitle = trim(
-    (string) get_setting(
-        'about_commitment_title',
-        'Komitmen Kami'
-    )
-);
-
-$commitmentContent = trim(
-    (string) get_setting(
-        'about_commitment_content',
-        ''
-    )
-);
-if ($commitmentContent === '') {
-    $commitmentContent = '<p>Kami berupaya menyampaikan informasi produk secara jelas, membantu pertanyaan pelanggan, dan membuka komunikasi untuk kebutuhan distribusi serta kerja sama.</p>';
-}
+$aboutData = get_shared_about_content();
+$aboutTitle = $aboutData['title'];
+$aboutContent = $aboutData['content'];
+$aboutImage = $aboutData['image'];
+$vision = $aboutData['vision'];
+$mission = $aboutData['mission'];
+$historyTitle = $aboutData['history_title'];
+$historyContent = $aboutData['history_content'];
+$commitmentTitle = $aboutData['commitment_title'];
+$commitmentContent = $aboutData['commitment_content'];
 
 
 /*

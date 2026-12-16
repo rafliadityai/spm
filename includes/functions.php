@@ -1317,7 +1317,84 @@ if (!function_exists('get_company_stats')) {
              ORDER BY sort_order ASC, id ASC"
         );
 
-        return $stmt->fetchAll();
+        $stats = $stmt->fetchAll();
+        $settingKeys = [
+            'stat_years',
+            'stat_partners',
+            'stat_products',
+            'stat_regions',
+        ];
+
+        foreach ($stats as $index => &$stat) {
+            $settingKey = $settingKeys[$index] ?? null;
+            if ($settingKey === null) {
+                continue;
+            }
+
+            $override = trim((string) get_setting($settingKey, ''));
+            if ($override !== '') {
+                $stat['number_value'] = $override;
+            }
+        }
+        unset($stat);
+
+        return $stats;
+    }
+}
+
+if (!function_exists('get_shared_about_content')) {
+    function get_shared_about_content(): array
+    {
+        $title = trim((string) get_setting('about_title', ''));
+        if ($title === '') {
+            $title = 'Mitra Distribusi Otomotif untuk Kebutuhan Bisnis Anda';
+        }
+
+        $content = trim((string) get_setting('about_content', ''));
+        if ($content === '') {
+            $description = trim((string) get_setting('site_description', ''));
+            if ($description === '') {
+                $description = 'PT Star Parts Motor menghadirkan informasi produk otomotif dan layanan distribusi untuk kebutuhan retail, dealer, serta mitra bisnis.';
+            }
+            $content = '<p>' . e($description) . '</p><p>Star Parts Motor hadir untuk mendukung kebutuhan distribusi produk otomotif melalui jaringan, pelayanan, dan operasional yang profesional. Kami terus membangun hubungan jangka panjang dengan partner dan pelanggan.</p>';
+        }
+
+        $image = trim((string) get_setting('about_image', ''));
+        if ($image === '') {
+            $image = 'uploads/general/gedung-star-parts-motor.webp';
+        }
+
+        $historyTitle = trim((string) get_setting('about_history_title', ''));
+        if ($historyTitle === '') {
+            $historyTitle = 'Membangun Distribusi yang Berkelanjutan';
+        }
+
+        $historyContent = trim((string) get_setting('about_history_content', ''));
+        if ($historyContent === '') {
+            $historyContent = '<p>Kami terus membangun informasi produk yang mudah dijelajahi dan komunikasi yang jelas untuk mendukung kebutuhan otomotif pelanggan serta mitra bisnis.</p>';
+        }
+
+        $commitmentTitle = trim((string) get_setting('about_commitment_title', ''));
+        if ($commitmentTitle === '') {
+            $commitmentTitle = 'Komitmen Kami';
+        }
+
+        $commitmentContent = trim((string) get_setting('about_commitment_content', ''));
+        if ($commitmentContent === '') {
+            $commitmentContent = '<p>Kami berupaya menyampaikan informasi produk secara jelas, membantu pertanyaan pelanggan, dan membuka komunikasi untuk kebutuhan distribusi serta kerja sama.</p>';
+        }
+
+        return [
+            'title' => $title,
+            'content' => $content,
+            'image' => $image,
+            'vision' => trim((string) get_setting('vision', '')),
+            'mission' => trim((string) get_setting('mission', '')),
+            'history_title' => $historyTitle,
+            'history_content' => $historyContent,
+            'commitment_title' => $commitmentTitle,
+            'commitment_content' => $commitmentContent,
+        ];
     }
 }
 

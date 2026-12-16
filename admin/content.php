@@ -261,6 +261,10 @@ if (is_post()) {
                     ['key' => 'about_content', 'field' => 'about_content', 'type' => 'html'],
                     ['key' => 'vision', 'field' => 'vision', 'type' => 'textarea'],
                     ['key' => 'mission', 'field' => 'mission', 'type' => 'textarea'],
+                    ['key' => 'about_history_title', 'field' => 'about_history_title', 'type' => 'text'],
+                    ['key' => 'about_history_content', 'field' => 'about_history_content', 'type' => 'html'],
+                    ['key' => 'about_commitment_title', 'field' => 'about_commitment_title', 'type' => 'text'],
+                    ['key' => 'about_commitment_content', 'field' => 'about_commitment_content', 'type' => 'html'],
                     ['key' => 'stat_years', 'field' => 'stat_years', 'type' => 'text'],
                     ['key' => 'stat_partners', 'field' => 'stat_partners', 'type' => 'text'],
                     ['key' => 'stat_products', 'field' => 'stat_products', 'type' => 'text'],
@@ -748,13 +752,23 @@ function content_admin_active(string $name, string $section): string
                             <div class="form-group col-4"><label>Teks Tombol</label><input class="form-control" name="hero_button_text" value="<?= e(content_value('hero_button_text', 'Lihat Produk')); ?>"></div>
                             <div class="form-group col-8"><label>URL Tombol</label><input class="form-control" name="hero_button_url" value="<?= e(content_value('hero_button_url', 'products.php')); ?>"></div>
                         </div>
-                        <div class="subhead">Tentang di Homepage</div>
+                        <div class="subhead">Tentang Kami (digunakan bersama di Home dan About)</div>
                         <div class="grid">
                             <div class="form-group col-6"><label>Judul</label><input class="form-control" name="about_title" value="<?= e(content_value('about_title', 'Tentang Star Parts Motor')); ?>"></div>
-                            <div class="form-group col-6"><label>Gambar Section</label><div class="image-box"><?php if ($aboutImage !== ''): ?><img class="image-preview" src="<?= e(media_url($aboutImage)); ?>" alt="About homepage"><label class="check"><input type="checkbox" name="remove_about_image"> Hapus gambar saat simpan</label><?php else: ?><div class="image-empty">Belum ada gambar</div><?php endif; ?><input class="file-input" type="file" name="about_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Gambar ditempatkan di section Tentang pada Home. Rasio boleh landscape atau portrait; file asli dipertahankan.</div></div></div>
-                            <div class="form-group col-12"><label>Konten</label><textarea class="form-control" name="about_content"><?= e(content_value('about_content')); ?></textarea><div class="small-help">Field ini dapat berisi HTML sederhana yang memang sudah dipakai template saat ini.</div></div>
+                            <div class="form-group col-6"><label>Gambar Section</label><div class="image-box"><?php if ($aboutImage !== ''): ?><img class="image-preview" src="<?= e(media_url($aboutImage)); ?>" alt="About homepage"><label class="check"><input type="checkbox" name="remove_about_image"> Hapus gambar saat simpan</label><?php else: ?><div class="image-empty">Belum ada gambar</div><?php endif; ?><input class="file-input" type="file" name="about_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Gambar ini dipakai bersama pada section Tentang di Home dan halaman About.</div></div></div>
+                            <div class="form-group col-12"><label>Konten</label><textarea class="form-control" name="about_content"><?= e(content_value('about_content')); ?></textarea><div class="small-help">Konten ini dipakai bersama pada Home dan halaman About.</div></div>
                             <div class="form-group col-6"><label>Visi</label><textarea class="form-control" name="vision"><?= e(content_value('vision')); ?></textarea></div>
                             <div class="form-group col-6"><label>Misi</label><textarea class="form-control" name="mission"><?= e(content_value('mission')); ?></textarea></div>
+                        </div>
+                        <div class="subhead">Komitmen (dipakai bersama di Home dan About)</div>
+                        <div class="grid">
+                            <div class="form-group col-6"><label>Judul Komitmen</label><input class="form-control" name="about_commitment_title" value="<?= e(content_value('about_commitment_title', 'Komitmen Kami')); ?>"></div>
+                            <div class="form-group col-12"><label>Isi Komitmen</label><textarea class="form-control" name="about_commitment_content"><?= e(content_value('about_commitment_content')); ?></textarea></div>
+                        </div>
+                        <div class="subhead">Perkembangan Perusahaan (dipakai bersama di Home dan About)</div>
+                        <div class="grid">
+                            <div class="form-group col-6"><label>Judul Riwayat</label><input class="form-control" name="about_history_title" value="<?= e(content_value('about_history_title', 'Membangun Distribusi yang Berkelanjutan')); ?>"></div>
+                            <div class="form-group col-12"><label>Isi Riwayat</label><textarea class="form-control" name="about_history_content"><?= e(content_value('about_history_content')); ?></textarea></div>
                         </div>
                         <div class="subhead">Navigasi & Media</div>
                         <div class="manage-row"><a class="manage-link" href="<?= e($baseAdmin); ?>banners.php"><i class="fa-solid fa-images"></i> Kelola Banner Hero</a><a class="manage-link" href="<?= e($baseAdmin); ?>media.php"><i class="fa-solid fa-photo-film"></i> Media Library</a></div>
