@@ -1334,10 +1334,14 @@ require __DIR__ . '/includes/navbar.php';
                                     <div
                                         class="product-card-content<?= $isFdrCatalogPage ? ' fdr-product-card-content' : ($isOsramCatalogPage ? ' osram-product-card-content' : ''); ?>"
                                     >
+                                        <div class="spm-product-card-heading">
+                                            <div class="spm-product-card-logo-slot">
                                         <?php if ($isFdrCatalogPage && (str_starts_with((string)($product['category_slug'] ?? ''), 'fdr-') || $browseType !== '')): ?>
                                             <img class="fdr-card-logo" src="<?= e(media_url(trim((string)($product['fdr_logo_path'] ?? '')) !== '' ? (string)$product['fdr_logo_path'] : 'uploads/general/fdr-tire-logo-red.png')); ?>" alt="FDR Tire" loading="lazy">
                                         <?php endif; ?>
 
+                                            </div>
+                                            <div class="spm-product-card-meta">
                                         <?php if ($isOsramCatalogPage): ?>
                                             <div class="osram-product-brand">OSRAM AUTOMOTIVE LIGHTING</div>
                                         <?php elseif (
@@ -1370,6 +1374,7 @@ require __DIR__ . '/includes/navbar.php';
                                         <?php if (!$isOsramCatalogPage && !empty($product['category_name'])): ?>
 
                                             <div
+                                                class="spm-product-card-category"
                                                 style="
                                                     margin-bottom:7px;
                                                     color:#999;
@@ -1385,6 +1390,7 @@ require __DIR__ . '/includes/navbar.php';
                                             </div>
 
                                         <?php endif; ?>
+                                            </div>
 
                                         <h3
                                             style="
@@ -1404,7 +1410,9 @@ require __DIR__ . '/includes/navbar.php';
                                             </a>
 
                                         </h3>
+                                        </div>
 
+                                        <div class="spm-product-card-summary">
                                         <?php if (
                                             trim((string)($product['fdr_listing_description'] ?? '')) !== ''
                                             || !empty($product['short_description'])
@@ -1442,6 +1450,7 @@ require __DIR__ . '/includes/navbar.php';
                                                 <p class="spm-fdr-card-fitment muted"><i class="fa-solid fa-circle-info"></i> Data kecocokan motor belum tersedia di panduan.</p>
                                             <?php endif; ?>
                                         <?php endif; ?>
+                                        </div>
                                         <div class="spm-catalog-price-line"><?php if($catalogMinPrice>0): ?><span>Mulai</span><strong><?=e(spm_ecom_money_inclusive($catalogMinPrice))?></strong><?php else: ?><strong class="spm-catalog-price-pending">Harga belum tersedia</strong><?php endif; ?></div>
                                         <div class="spm-catalog-rating"><?=spm_marketplace_render_rating($catalogReview)?></div>
                                         <?php $catalogWaNumber=normalize_indonesian_phone(get_setting('whatsapp',''),true); ?>
