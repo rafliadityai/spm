@@ -1,6 +1,6 @@
-<section class="section spm-business-channels" id="business-channels" aria-labelledby="spmBusinessChannelsTitle">
+<section class="section section-dark spm-business-channels" id="business-channels" aria-labelledby="spmBusinessChannelsTitle">
     <div class="container">
-        <div class="section-header" data-aos="fade-up">
+        <div class="section-header section-header-left" data-aos="fade-up">
             <div class="section-kicker">EKOSISTEM STAR PARTS MOTOR</div>
             <h2 class="section-title" id="spmBusinessChannelsTitle">Pilih Kanal <span>Sesuai Kebutuhan</span></h2>
             <p class="section-description">Star Parts Motor melayani pelanggan retail dan mitra usaha melalui kanal yang berbeda.</p>

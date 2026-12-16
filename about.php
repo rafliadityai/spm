@@ -742,6 +742,9 @@ require_once __DIR__ . '/includes/navbar.php';
     <?php endif; ?>
 
 
+    <?php require __DIR__ . '/includes/business-channels.php'; ?>
+
+
     <!-- =======================================================
          VISION & MISSION
     ======================================================== -->
@@ -1297,8 +1300,6 @@ require_once __DIR__ . '/includes/navbar.php';
 
     </section>
 
-
-    <?php require __DIR__ . '/includes/business-channels.php'; ?>
 
     <!-- =======================================================
          BRAND PORTFOLIO
