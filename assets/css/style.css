@@ -8201,6 +8201,46 @@ main > section,
     margin-top: 22px;
 }
 
+.distribution-map {
+    width: 100%;
+    min-height: 420px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: #1b1b1b;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.distribution-map iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+}
+
+.distribution-map-empty {
+    min-height: 420px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    padding: 28px;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+}
+
+.distribution-map-empty i {
+    color: var(--spm-red, #e20b18);
+    font-size: 34px;
+}
+
+.distribution-map-empty p {
+    max-width: 360px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
 /* Tablet (768px - 992px) */
 @media (max-width: 992px) {
     .distribution-grid {
@@ -8230,6 +8270,15 @@ main > section,
         padding: 38px 28px;
         max-width: 620px;
         margin: 0 auto;
+    }
+
+    .distribution-map,
+    .distribution-map-empty {
+        min-height: 380px;
+    }
+
+    .distribution-map iframe {
+        height: 380px;
     }
 }
 
@@ -8303,6 +8352,16 @@ main > section,
         border-radius: 16px;
         width: 100%;
         max-width: 100%;
+    }
+
+    .distribution-map,
+    .distribution-map-empty {
+        min-height: 310px;
+        border-radius: 16px;
+    }
+
+    .distribution-map iframe {
+        height: 310px;
     }
 
     .distribution-card-icon {

@@ -2865,155 +2865,44 @@ if (false && !empty($displayCategories)): ?>
                 data-aos="fade-left"
             >
 
-                <?php if (
-                    !empty($locations)
-                    &&
-                    isset(
-                        $locations[0]
-                    )
-                ): ?>
+                <?php
+                $distributionLocation = $locations[0] ?? [];
+                $latitude = trim((string) ($distributionLocation['latitude'] ?? ''));
+                $longitude = trim((string) ($distributionLocation['longitude'] ?? ''));
+                $locationAddress = trim((string) ($distributionLocation['address'] ?? ''));
+                if ($locationAddress === '') {
+                    $locationAddress = $address;
+                }
 
-                    <?php
+                $hasValidCoordinates = is_numeric($latitude)
+                    && is_numeric($longitude)
+                    && abs((float) $latitude) <= 90
+                    && abs((float) $longitude) <= 180;
+                $mapQuery = $hasValidCoordinates
+                    ? $latitude . ',' . $longitude
+                    : $locationAddress;
+                $mapEmbedUrl = $mapQuery !== ''
+                    ? 'https://www.google.com/maps?q=' . rawurlencode($mapQuery) . '&z=16&output=embed'
+                    : '';
+                $locationName = trim((string) ($distributionLocation['name'] ?? ''));
+                ?>
 
-                    $location =
-                        $locations[0];
-
-                    $latitude =
-                        trim(
-                            (string)
-                            (
-                                $location['latitude']
-                                ?? ''
-                            )
-                        );
-
-                    $longitude =
-                        trim(
-                            (string)
-                            (
-                                $location['longitude']
-                                ?? ''
-                            )
-                        );
-
-                    $mapsUrl =
-                        trim(
-                            (string)
-                            (
-                                $location['maps_url']
-                                ?? ''
-                            )
-                        );
-
-                    $locationAddress =
-                        trim(
-                            (string)
-                            (
-                                $location['address']
-                                ?? ''
-                            )
-                        );
-
-                    ?>
-
-
-                    <div
-                        class="distribution-card"
-                    >
-
-                        <div
-                            class="distribution-card-icon"
-                        >
-
-                            <i
-                                class="fa-solid fa-location-dot"
-                            ></i>
-
+                <div class="distribution-map">
+                    <?php if ($mapEmbedUrl !== ''): ?>
+                        <iframe
+                            src="<?= e($mapEmbedUrl); ?>"
+                            title="Peta lokasi <?= e($locationName !== '' ? $locationName : $siteName); ?>"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    <?php else: ?>
+                        <div class="distribution-map-empty">
+                            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                            <p>Lengkapi alamat atau koordinat lokasi melalui panel admin untuk menampilkan peta.</p>
                         </div>
-
-
-                        <h3
-                            class="distribution-card-title"
-                        >
-
-                            <?= e(
-                                $location['name']
-                                ?? 'Star Parts Motor'
-                            ); ?>
-
-                        </h3>
-
-
-                        <p
-                            class="distribution-card-address"
-                        >
-
-                            <?= e(
-                                $locationAddress
-                            ); ?>
-
-                        </p>
-
-
-                        <?php if (
-                            $mapsUrl !== ''
-                        ): ?>
-
-                            <a
-                                href="<?= e(
-                                    $mapsUrl
-                                ); ?>"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn btn-primary distribution-card-btn"
-                            >
-
-                                Buka Google Maps
-
-                                <i
-                                    class="fa-solid fa-arrow-up-right-from-square"
-                                ></i>
-
-                            </a>
-
-                        <?php endif; ?>
-
-                    </div>
-
-                <?php else: ?>
-
-                    <div
-                        class="distribution-card distribution-card-fallback"
-                    >
-
-                        <div
-                            class="distribution-card-icon"
-                        >
-
-                            <i
-                                class="fa-solid fa-map-location-dot"
-                            ></i>
-
-                        </div>
-
-
-                        <h3
-                            class="distribution-card-title"
-                        >
-                            Area Distribusi
-                        </h3>
-
-
-                        <p
-                            class="distribution-card-address"
-                        >
-                            Informasi jaringan dan lokasi distribusi
-                            dapat dikelola melalui panel admin.
-                        </p>
-
-                    </div>
-
-                <?php endif; ?>
+                    <?php endif; ?>
+                </div>
 
             </div>
 
