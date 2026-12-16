@@ -139,8 +139,7 @@ function media_delete_local_file(
         $path !== '' &&
         is_file($path)
     ) {
-        delete_image_variants($path);
-        @unlink($path);
+        media_safe_delete_local_file($path);
     }
 }
 
@@ -648,6 +647,22 @@ if (is_post()) {
             media_local_path_from_record(
                 $media
             );
+
+        if ($localPath !== null) {
+            $referenceStatus = media_asset_reference_status(
+                (string) ($media['file_path'] ?? ''),
+                false
+            );
+            if ($referenceStatus !== false) {
+                set_flash(
+                    'error',
+                    $referenceStatus === true
+                        ? 'Media masih digunakan oleh konten website. Lepaskan penggunaannya sebelum menghapus file.'
+                        : 'Penggunaan media tidak dapat diverifikasi. File tetap disimpan demi keamanan.'
+                );
+                redirect(BASE_URL . '/admin/media.php');
+            }
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -1660,6 +1675,160 @@ $flash = get_flash();
             color: var(--danger);
         }
 
+        .media-detail-trigger {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            z-index: 1;
+            min-height: 34px;
+            padding: 0 11px;
+            border: 0;
+            border-radius: 9px;
+            background: rgba(20, 20, 20, .82);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .media-detail-trigger:hover,
+        .media-detail-trigger:focus-visible {
+            background: var(--primary);
+        }
+
+        .media-detail-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1300;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .media-detail-modal[hidden] {
+            display: none;
+        }
+
+        .media-detail-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(12, 14, 18, .72);
+            backdrop-filter: blur(3px);
+        }
+
+        .media-detail-dialog {
+            position: relative;
+            z-index: 1;
+            width: min(940px, 100%);
+            max-height: min(90vh, 820px);
+            overflow: auto;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+        }
+
+        .media-detail-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .94);
+            color: #222;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+        }
+
+        .media-detail-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+            min-height: 420px;
+        }
+
+        .media-detail-image-wrap {
+            min-height: 360px;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #f3f4f6;
+        }
+
+        .media-detail-image {
+            display: block;
+            max-width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+        }
+
+        .media-detail-info {
+            padding: 34px 28px 28px;
+        }
+
+        .media-detail-eyebrow {
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .media-detail-title {
+            margin: 8px 40px 20px 0;
+            color: #222;
+            font-size: 20px;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .media-detail-list {
+            margin: 0;
+            display: grid;
+            gap: 13px;
+        }
+
+        .media-detail-row {
+            padding-bottom: 11px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .media-detail-row dt {
+            margin-bottom: 4px;
+            color: #888;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .media-detail-row dd {
+            margin: 0;
+            color: #333;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .media-detail-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 20px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .media-detail-open:hover {
+            text-decoration: underline;
+        }
+
         /*
         |--------------------------------------------------------------------------
         | EMPTY
@@ -1785,6 +1954,37 @@ $flash = get_flash();
         }
 
         @media (max-width: 600px) {
+
+            .media-detail-modal {
+                padding: 10px;
+            }
+
+            .media-detail-dialog {
+                max-height: 94vh;
+                border-radius: 14px;
+            }
+
+            .media-detail-content {
+                grid-template-columns: 1fr;
+            }
+
+            .media-detail-image-wrap {
+                min-height: 220px;
+                max-height: 42vh;
+                padding: 18px;
+            }
+
+            .media-detail-image {
+                max-height: 38vh;
+            }
+
+            .media-detail-info {
+                padding: 22px 20px;
+            }
+
+            .media-detail-title {
+                font-size: 17px;
+            }
 
             .stats-grid {
                 grid-template-columns: 1fr;
@@ -2843,12 +3043,14 @@ $flash = get_flash();
 
                                         <img
                                             src="<?= e($publicUrl) ?>"
-                                            alt="<?= e(
-                                                $media['title']
-                                                ??
-                                                $title
-                                            ) ?>"
-                                            loading="lazy"
+                                            <?= media_image_attrs(
+                                                (string) $publicPath,
+                                                (string) ($media['title'] ?? $title),
+                                                null,
+                                                'lazy',
+                                                false,
+                                                '180px'
+                                            ) ?>
                                             onerror="
                                                 this.style.display='none';
                                                 this.nextElementSibling.style.display='grid';
@@ -2864,6 +3066,29 @@ $flash = get_flash();
                                             ></i>
                                         </div>
 
+                                    <?php endif; ?>
+
+                                    <?php if ($mediaType === 'image'): ?>
+                                        <button
+                                            type="button"
+                                            class="media-detail-trigger"
+                                            data-media-detail
+                                            data-detail-url="<?= e($publicUrl) ?>"
+                                            data-detail-title="<?= e((string) $title) ?>"
+                                            data-detail-name="<?= e((string) ($media['file_name'] ?? '-')) ?>"
+                                            data-detail-path="<?= e((string) $publicPath) ?>"
+                                            data-detail-mime="<?= e((string) ($media['mime_type'] ?? '')) ?>"
+                                            data-detail-size="<?= (int) ($media['file_size'] ?? 0) ?>"
+                                            data-detail-width="<?= (int) ($media['image_width'] ?? 0) ?>"
+                                            data-detail-height="<?= (int) ($media['image_height'] ?? 0) ?>"
+                                            data-detail-alt="<?= e((string) ($media['alt_text'] ?? '')) ?>"
+                                            data-detail-folder="<?= e(ucfirst((string) (media_record_folder($media) ?? 'general'))) ?>"
+                                            data-detail-created="<?= e((string) ($media['created_at'] ?? '')) ?>"
+                                            aria-label="Lihat detail gambar <?= e((string) $title) ?>"
+                                        >
+                                            <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                                            Detail
+                                        </button>
                                     <?php endif; ?>
 
                                     <span class="media-type-badge">
@@ -3017,11 +3242,160 @@ $flash = get_flash();
 
 </div>
 
+<div class="media-detail-modal" id="mediaDetailModal" hidden>
+    <div class="media-detail-backdrop" data-media-detail-close></div>
+    <section
+        class="media-detail-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mediaDetailTitle"
+        tabindex="-1"
+    >
+        <button type="button" class="media-detail-close" data-media-detail-close aria-label="Tutup detail gambar">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <div class="media-detail-content">
+            <div class="media-detail-image-wrap">
+                <img class="media-detail-image" id="mediaDetailImage" src="" alt="">
+            </div>
+            <div class="media-detail-info">
+                <span class="media-detail-eyebrow">Detail gambar</span>
+                <h2 class="media-detail-title" id="mediaDetailTitle"></h2>
+                <dl class="media-detail-list">
+                    <div class="media-detail-row"><dt>Nama file</dt><dd id="mediaDetailName"></dd></div>
+                    <div class="media-detail-row"><dt>Lokasi</dt><dd id="mediaDetailPath"></dd></div>
+                    <div class="media-detail-row"><dt>Dimensi</dt><dd id="mediaDetailDimensions"></dd></div>
+                    <div class="media-detail-row"><dt>Format</dt><dd id="mediaDetailMime"></dd></div>
+                    <div class="media-detail-row"><dt>Ukuran file</dt><dd id="mediaDetailSize"></dd></div>
+                    <div class="media-detail-row"><dt>Folder</dt><dd id="mediaDetailFolder"></dd></div>
+                    <div class="media-detail-row"><dt>Alt text</dt><dd id="mediaDetailAlt"></dd></div>
+                    <div class="media-detail-row"><dt>Diunggah</dt><dd id="mediaDetailCreated"></dd></div>
+                </dl>
+                <a class="media-detail-open" id="mediaDetailOpen" href="" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    Buka gambar penuh
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
 <script>
 
 document.addEventListener(
     'DOMContentLoaded',
     function () {
+
+        const detailModal =
+            document.getElementById('mediaDetailModal');
+        const detailDialog =
+            detailModal?.querySelector('.media-detail-dialog');
+        let detailTrigger = null;
+        const detailFields = {
+            title: document.getElementById('mediaDetailTitle'),
+            name: document.getElementById('mediaDetailName'),
+            path: document.getElementById('mediaDetailPath'),
+            dimensions: document.getElementById('mediaDetailDimensions'),
+            mime: document.getElementById('mediaDetailMime'),
+            size: document.getElementById('mediaDetailSize'),
+            folder: document.getElementById('mediaDetailFolder'),
+            alt: document.getElementById('mediaDetailAlt'),
+            created: document.getElementById('mediaDetailCreated')
+        };
+        const detailImage =
+            document.getElementById('mediaDetailImage');
+        const detailOpen =
+            document.getElementById('mediaDetailOpen');
+
+        function formatDetailBytes(bytes) {
+            const value = Number(bytes);
+            if (!Number.isFinite(value) || value <= 0) {
+                return '0 B';
+            }
+            const units = ['B', 'KB', 'MB', 'GB'];
+            const unitIndex = Math.min(
+                Math.floor(Math.log(value) / Math.log(1024)),
+                units.length - 1
+            );
+            return (value / Math.pow(1024, unitIndex)).toFixed(unitIndex ? 1 : 0) + ' ' + units[unitIndex];
+        }
+
+        function openMediaDetail(button) {
+            if (!detailModal || !detailDialog || !detailImage || !detailOpen) {
+                return;
+            }
+            detailTrigger = button;
+            const data = button.dataset;
+            const width = Number(data.detailWidth) || 0;
+            const height = Number(data.detailHeight) || 0;
+
+            detailImage.src = data.detailUrl || '';
+            detailImage.alt = data.detailAlt || data.detailTitle || '';
+            detailOpen.href = data.detailUrl || '#';
+            detailFields.title.textContent = data.detailTitle || 'Tanpa judul';
+            detailFields.name.textContent = data.detailName || '-';
+            detailFields.path.textContent = data.detailPath || '-';
+            detailFields.dimensions.textContent = width > 0 && height > 0
+                ? width + ' × ' + height + ' px'
+                : 'Tidak tersedia';
+            detailFields.mime.textContent = data.detailMime || 'Tidak tersedia';
+            detailFields.size.textContent = formatDetailBytes(data.detailSize);
+            detailFields.folder.textContent = data.detailFolder || '-';
+            detailFields.alt.textContent = data.detailAlt || 'Belum diisi';
+            detailFields.created.textContent = data.detailCreated || 'Tidak tersedia';
+            detailModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+            detailModal.querySelector('button[data-media-detail-close]')?.focus();
+        }
+
+        function closeMediaDetail() {
+            if (!detailModal || detailModal.hidden) {
+                return;
+            }
+            detailModal.hidden = true;
+            document.body.style.overflow = '';
+            detailImage?.removeAttribute('src');
+            detailTrigger?.focus();
+        }
+
+        document.querySelectorAll('[data-media-detail]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                openMediaDetail(button);
+            });
+        });
+
+        detailModal?.querySelectorAll('[data-media-detail-close]').forEach(function (button) {
+            button.addEventListener('click', closeMediaDetail);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (!detailModal || detailModal.hidden) {
+                return;
+            }
+            if (event.key === 'Escape') {
+                closeMediaDetail();
+                return;
+            }
+            if (event.key === 'Tab' && detailDialog) {
+                const focusable = Array.from(
+                    detailDialog.querySelectorAll('button:not([disabled]), a[href]')
+                );
+                if (!focusable.length) {
+                    event.preventDefault();
+                    detailDialog.focus();
+                    return;
+                }
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
 
         /*
         |--------------------------------------------------------------------------

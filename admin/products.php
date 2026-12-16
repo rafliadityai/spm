@@ -192,8 +192,7 @@ function admin_delete_local_file(
         return;
     }
 
-    delete_image_variants($fileRoot);
-    @unlink($fileRoot);
+    media_safe_delete_local_file($fileRoot);
 }
 
 

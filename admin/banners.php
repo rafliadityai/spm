@@ -210,9 +210,7 @@ function delete_local_media_file(
     }
 
 
-    @unlink(
-        $fileRoot
-    );
+    media_safe_delete_local_file($fileRoot);
 }
 
 

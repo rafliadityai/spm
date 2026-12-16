@@ -115,6 +115,26 @@ function render_admin_sidebar(string $activePage): void
 
 function render_admin_sidebar_assets(): void
 {
+    // Load the media picker only on pages that contain file upload controls.
+    $mediaPickerPages = [
+        'banners.php',
+        'brands.php',
+        'careers.php',
+        'categories.php',
+        'content.php',
+        'media.php',
+        'pages.php',
+        'posts.php',
+        'products.php',
+        'settings.php',
+        'testimonials.php',
+    ];
+    $loadMediaPicker = in_array(
+        basename((string) ($_SERVER['SCRIPT_NAME'] ?? '')),
+        $mediaPickerPages,
+        true
+    );
+
     ?>
     <style>
         .spm-admin-sidebar-toggle {
@@ -163,6 +183,8 @@ function render_admin_sidebar_assets(): void
         .spm-admin-sidebar-link:hover { background: rgba(255,255,255,.07); color: #fff; }
         .spm-admin-sidebar-link.active { background: #dc2626; color: #fff; box-shadow: 0 8px 18px rgba(220,38,38,.18); }
         .spm-admin-sidebar-link.active i { color: #fff; }
+        .spm-admin-sidebar-toggle:focus-visible,
+        .spm-admin-sidebar-link:focus-visible { outline: 3px solid #fca5a5; outline-offset: 3px; }
         .spm-admin-sidebar-overlay { display: none; }
 
         /* Legacy sidebars are hidden while pages migrate to this shared template. */
@@ -310,8 +332,15 @@ function render_admin_sidebar_assets(): void
                 width: 100%;
             }
         }
+        @media (prefers-reduced-motion: reduce) {
+            .spm-admin-sidebar,
+            .spm-admin-sidebar-toggle,
+            .spm-admin-sidebar-link { transition: none !important; }
+        }
     </style>
-    <script src="<?= e(base_url('admin/assets/media-picker.js')); ?>" defer></script>
+    <?php if ($loadMediaPicker): ?>
+        <script src="<?= e(base_url('admin/assets/media-picker.js')); ?>" defer></script>
+    <?php endif; ?>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var sidebar = document.getElementById('spm-admin-sidebar');
@@ -334,13 +363,14 @@ function render_admin_sidebar_assets(): void
                 toggle.setAttribute('aria-label', 'Buka sidebar');
             }
 
-            function closeSidebar() {
+            function closeSidebar(restoreFocus) {
                 sidebar.classList.remove('open');
                 if (overlay) overlay.classList.remove('show');
                 if (window.matchMedia('(max-width: 900px)').matches) {
                     if (toggle) toggle.setAttribute('aria-expanded', 'false');
                     if (toggle) toggle.setAttribute('aria-label', 'Buka sidebar');
                 }
+                if (restoreFocus && toggle) toggle.focus();
             }
 
             if (toggle) {
@@ -363,9 +393,20 @@ function render_admin_sidebar_assets(): void
                     toggle.setAttribute('aria-label', isOpen ? 'Tutup sidebar' : 'Buka sidebar');
                 });
             }
-            if (overlay) overlay.addEventListener('click', closeSidebar);
+            if (overlay) {
+                overlay.addEventListener('click', function () {
+                    closeSidebar(false);
+                });
+            }
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+                    closeSidebar(true);
+                }
+            });
             sidebar.querySelectorAll('a').forEach(function (link) {
-                link.addEventListener('click', closeSidebar);
+                link.addEventListener('click', function () {
+                    closeSidebar(false);
+                });
             });
         });
     </script>

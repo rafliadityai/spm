@@ -71,8 +71,7 @@ function career_delete_poster(?string $poster): void
     $uploads = realpath(dirname(__DIR__) . '/uploads');
     $real = is_file($path) ? realpath($path) : false;
     if ($uploads && $real && str_starts_with($real, rtrim($uploads, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR)) {
-        delete_image_variants($real);
-        @unlink($real);
+        media_safe_delete_local_file($real);
     }
 }
 

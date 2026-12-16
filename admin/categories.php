@@ -212,9 +212,7 @@ function admin_category_delete_file(
     }
 
 
-    @unlink(
-        $fileRoot
-    );
+    media_safe_delete_local_file($fileRoot);
 }
 
 

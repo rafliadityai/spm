@@ -148,7 +148,7 @@ function post_make_unique_slug(
 function post_delete_file(?string $path): void
 {
     if ($path && is_file($path)) {
-        @unlink($path);
+        media_safe_delete_local_file($path);
     }
 }
 

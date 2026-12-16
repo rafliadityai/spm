@@ -321,8 +321,7 @@ function setting_delete_local_file(
         $path &&
         is_file($path)
     ) {
-        delete_image_variants($path);
-        @unlink($path);
+        media_safe_delete_local_file($path);
     }
 }
 

@@ -160,8 +160,7 @@ function content_delete_local_file(?string $path): void
 {
     $local = content_local_file_path($path);
     if ($local !== null) {
-        delete_image_variants($local);
-        @unlink($local);
+        media_safe_delete_local_file($local);
     }
 }
 

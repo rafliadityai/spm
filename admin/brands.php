@@ -92,7 +92,7 @@ function brand_make_unique_slug(string $name, ?int $excludeId = null): string
 function brand_safe_delete_file(?string $path): void
 {
     if ($path && is_file($path)) {
-        @unlink($path);
+        media_safe_delete_local_file($path);
     }
 }
 

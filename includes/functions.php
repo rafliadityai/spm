@@ -331,6 +331,144 @@ if (!function_exists('delete_image_variants')) {
     }
 }
 
+if (!function_exists('media_asset_reference_status')) {
+    function media_asset_reference_status(string $relativePath, bool $includeMediaLibrary = true): ?bool
+    {
+        global $pdo;
+
+        $relativePath = ltrim(str_replace('\\', '/', trim($relativePath)), '/');
+        if (!str_starts_with($relativePath, 'uploads/') || !isset($pdo) || !($pdo instanceof PDO)) {
+            return null;
+        }
+
+        $referenceColumns = [
+            'banners' => ['image', 'video', 'subtitle'],
+            'brands' => ['logo', 'description'],
+            'career_jobs' => ['poster', 'description', 'excerpt'],
+            'catalog_banners' => ['image'],
+            'media' => ['file_path'],
+            'pages' => ['featured_image', 'content', 'builder_json', 'excerpt'],
+            'posts' => ['featured_image', 'content', 'excerpt'],
+            'product_categories' => ['image', 'description'],
+            'products' => ['image', 'gallery', 'short_description', 'description', 'specifications'],
+            'site_settings' => ['setting_value'],
+            'testimonials' => ['photo', 'content'],
+        ];
+        $allReferenceTables = array_keys($referenceColumns);
+        if (!$includeMediaLibrary) {
+            unset($referenceColumns['media']);
+        }
+
+        static $availableColumns = null;
+        if ($availableColumns === null) {
+            try {
+                $placeholders = implode(',', array_fill(0, count($allReferenceTables), '?'));
+                $stmt = $pdo->prepare(
+                    'SELECT TABLE_NAME, COLUMN_NAME
+                     FROM information_schema.COLUMNS
+                     WHERE TABLE_SCHEMA = DATABASE()
+                       AND TABLE_NAME IN (' . $placeholders . ')'
+                );
+                $stmt->execute($allReferenceTables);
+                $availableColumns = [];
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                    $availableColumns[(string) $row['TABLE_NAME']][] = (string) $row['COLUMN_NAME'];
+                }
+                if (!$availableColumns) {
+                    error_log('Media reference check found no supported database columns.');
+                    return null;
+                }
+            } catch (Throwable $e) {
+                error_log('Media reference check failed: ' . $e->getMessage());
+                return null;
+            }
+        }
+
+        $checkedColumns = 0;
+        foreach ($referenceColumns as $table => $columns) {
+            $columns = array_values(array_intersect($columns, $availableColumns[$table] ?? []));
+            if (!$columns) {
+                continue;
+            }
+            $checkedColumns += count($columns);
+            $conditions = array_map(
+                static fn(string $column): string => 'LOCATE(?, `' . $column . '`) > 0',
+                $columns
+            );
+            try {
+                $stmt = $pdo->prepare(
+                    'SELECT 1 FROM `' . $table . '` WHERE ' . implode(' OR ', $conditions) . ' LIMIT 1'
+                );
+                $stmt->execute(array_fill(0, count($columns), $relativePath));
+                if ($stmt->fetchColumn() !== false) {
+                    return true;
+                }
+            } catch (Throwable $e) {
+                error_log('Media reference check failed for ' . $table . ': ' . $e->getMessage());
+                return null;
+            }
+        }
+
+        return $checkedColumns > 0 ? false : null;
+    }
+}
+
+if (!function_exists('media_safe_delete_local_file')) {
+    function media_safe_delete_local_file(string $absolutePath): bool
+    {
+        if (!is_file($absolutePath)) {
+            return false;
+        }
+
+        $uploadsRoot = realpath(dirname(__DIR__) . DIRECTORY_SEPARATOR . 'uploads');
+        $filePath = realpath($absolutePath);
+        if ($uploadsRoot === false || $filePath === false) {
+            return false;
+        }
+
+        $rootPrefix = rtrim($uploadsRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+        if (!str_starts_with($filePath, $rootPrefix)) {
+            return false;
+        }
+
+        $relativePath = 'uploads/' . str_replace(
+            DIRECTORY_SEPARATOR,
+            '/',
+            substr($filePath, strlen($rootPrefix))
+        );
+        if (media_asset_reference_status($relativePath) !== false) {
+            return false;
+        }
+
+        $directory = dirname($filePath);
+        $base = pathinfo($filePath, PATHINFO_FILENAME);
+        foreach (image_variant_widths() as $width) {
+            $variantPath = $directory . DIRECTORY_SEPARATOR . $base . '--' . $width . '.webp';
+            if (!is_file($variantPath)) {
+                continue;
+            }
+            $variantRelativePath = 'uploads/' . str_replace(
+                DIRECTORY_SEPARATOR,
+                '/',
+                substr(realpath($variantPath) ?: $variantPath, strlen($rootPrefix))
+            );
+            if (media_asset_reference_status($variantRelativePath) !== false) {
+                continue;
+            }
+            if (!@unlink($variantPath)) {
+                error_log('Unable to remove unused image variant: ' . $variantPath);
+            }
+        }
+
+        if (!@unlink($filePath)) {
+            error_log('Unable to remove unused media file: ' . $filePath);
+            return false;
+        }
+
+        return true;
+    }
+}
+
 if (!function_exists('generate_image_variants')) {
     function generate_image_variants(string $absolutePath): array
     {

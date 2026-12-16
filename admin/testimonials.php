@@ -324,7 +324,7 @@ function testimonial_delete_file(
         $path &&
         is_file($path)
     ) {
-        @unlink($path);
+        media_safe_delete_local_file($path);
     }
 }
 

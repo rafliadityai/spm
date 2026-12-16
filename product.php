@@ -140,9 +140,9 @@ spm_ecom_render_styles();
         <div class="fdr-product-visual-top"><a href="<?= e(site_url('products.php?category=' . rawurlencode($categorySlug))); ?>" aria-label="Kembali ke <?= e($line['title']); ?>"><i class="fa-solid fa-arrow-left"></i> <?= e($line['title']); ?></a><img src="<?= e(media_url('uploads/general/fdr-tire-logo-white.png')); ?>" alt="FDR Tire" class="fdr-detail-logo-white"></div>
         <div class="spm-fdr-gallery" data-spm-product-gallery>
             <div class="fdr-product-hero-image">
-                <?php if ($pageImage !== ''): ?><img data-spm-gallery-main src="<?= e(media_url($pageImage)); ?>" alt="<?= e(trim((string)($product['image_alt'] ?? '')) !== '' ? (string)$product['image_alt'] : $productName); ?>" loading="eager" decoding="async"><?php else: ?><i class="fa-solid fa-circle-notch"></i><?php endif; ?>
+                <?php if ($pageImage !== ''): ?><img data-spm-gallery-main src="<?= e(media_url($pageImage)); ?>" <?= media_image_attrs($pageImage, trim((string)($product['image_alt'] ?? '')) !== '' ? (string)$product['image_alt'] : $productName, null, 'eager', true, '(max-width: 760px) 100vw, 50vw'); ?>><?php else: ?><i class="fa-solid fa-circle-notch"></i><?php endif; ?>
             </div>
-            <?php if ($gallery): ?><div class="spm-product-gallery-thumbs"><?php foreach ($gallery as $galleryIndex => $galleryImage): ?><button type="button" class="spm-product-gallery-thumb<?= $galleryIndex === 0 ? ' is-active' : ''; ?>" data-spm-gallery-thumb data-image-url="<?= e(media_url($galleryImage)); ?>" aria-label="Lihat foto <?= (int)($galleryIndex + 2); ?>"><img src="<?= e(media_url($galleryImage)); ?>" alt="<?= e($productName . ' foto ' . ($galleryIndex + 2)); ?>" loading="lazy"></button><?php endforeach; ?></div><?php endif; ?>
+            <?php if ($gallery): ?><div class="spm-product-gallery-thumbs"><?php foreach ($gallery as $galleryIndex => $galleryImage): ?><button type="button" class="spm-product-gallery-thumb<?= $galleryIndex === 0 ? ' is-active' : ''; ?>" data-spm-gallery-thumb data-image-url="<?= e(media_url($galleryImage)); ?>" aria-label="Lihat foto <?= (int)($galleryIndex + 2); ?>"><img src="<?= e(media_url($galleryImage)); ?>" <?= media_image_attrs($galleryImage, $productName . ' foto ' . ($galleryIndex + 2), null, 'lazy', false, '100px'); ?>></button><?php endforeach; ?></div><?php endif; ?>
         </div>
         <div class="fdr-product-visual-caption"><span><?= e($line['title']); ?></span><strong><?= e($productName); ?></strong></div>
     </div>
@@ -244,7 +244,7 @@ spm_ecom_render_styles();
         <div class="osram-detail-grid">
             <div class="osram-detail-media">
                 <div class="osram-detail-orbit osram-orbit-one"></div><div class="osram-detail-orbit osram-orbit-two"></div>
-                <?php if ($pageImage !== ''): ?><img src="<?= e(media_url($pageImage)); ?>" alt="<?= e(trim((string)($product['image_alt'] ?? '')) !== '' ? (string)$product['image_alt'] : $productName); ?>" loading="eager" fetchpriority="high" decoding="async"><?php else: ?><i class="fa-solid fa-lightbulb osram-detail-placeholder-icon"></i><?php endif; ?>
+                <?php if ($pageImage !== ''): ?><img src="<?= e(media_url($pageImage)); ?>" <?= media_image_attrs($pageImage, trim((string)($product['image_alt'] ?? '')) !== '' ? (string)$product['image_alt'] : $productName, null, 'eager', true, '(max-width: 767px) 100vw, 55vw'); ?>><?php else: ?><i class="fa-solid fa-lightbulb osram-detail-placeholder-icon"></i><?php endif; ?>
                 <span class="osram-media-caption">OSRAM <small>AUTOMOTIVE LIGHTING</small></span>
             </div>
             <div class="osram-detail-copy">

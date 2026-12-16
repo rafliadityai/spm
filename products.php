@@ -1263,10 +1263,14 @@ require __DIR__ . '/includes/navbar.php';
                                                         $productImage
                                                     )
                                                 ) ?>"
-                                                alt="<?= e(
-                                                    $product['name']
-                                                ) ?>"
-                                                loading="lazy"
+                                                <?= media_image_attrs(
+                                                    $productImage,
+                                                    (string) $product['name'],
+                                                    null,
+                                                    'lazy',
+                                                    false,
+                                                    '(max-width: 600px) 50vw, (max-width: 900px) 33vw, 25vw'
+                                                ) ?>
                                             >
 
                                         <?php else: ?>

@@ -275,7 +275,7 @@ if (is_post()) {
                     str_starts_with($featuredImage, 'uploads/')
                     && is_file($localPath)
                 ) {
-                    @unlink($localPath);
+                    media_safe_delete_local_file($localPath);
                 }
             }
 
@@ -310,7 +310,7 @@ if (is_post()) {
             if ($featuredImage !== '') {
                 $localPath = dirname(__DIR__) . '/' . ltrim($featuredImage, '/\\');
                 if (str_starts_with($featuredImage, 'uploads/') && is_file($localPath)) {
-                    @unlink($localPath);
+                    media_safe_delete_local_file($localPath);
                 }
             }
 
