@@ -583,7 +583,7 @@ body.home-page{background:var(--spm-market-canvas)}
 
 /* Product detail pages: reduce the oversized gallery and make the content fit the viewport better. */
 .product-detail-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important;gap:30px!important;max-width:1220px;margin-inline:auto}
-.product-detail-gallery{position:static!important;top:auto!important}
+.product-detail-gallery{position:sticky!important;top:120px!important;align-self:start}
 .product-main-image{aspect-ratio:1/0.78!important;max-height:440px;padding:16px!important;border-radius:14px!important}
 .product-main-image img{max-height:408px}
 .product-detail-title{margin-bottom:9px!important;font-size:clamp(23px,2.4vw,34px)!important;line-height:1.12}
@@ -591,7 +591,7 @@ body.home-page{background:var(--spm-market-canvas)}
 .product-specifications{margin-top:16px!important;padding:15px!important;border-radius:12px}
 .product-detail-content .btn{min-height:38px;padding:8px 14px;font-size:11px}
 .fdr-product-experience{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)!important;min-height:0!important;max-width:1440px;margin:0 auto}
-.fdr-product-visual{position:relative!important;top:auto!important;height:auto!important;min-height:470px!important;padding:22px clamp(18px,2vw,34px)!important}
+.fdr-product-visual{position:sticky!important;top:120px!important;align-self:start;height:auto!important;min-height:470px!important;padding:22px clamp(18px,2vw,34px)!important}
 .fdr-product-hero-image{padding:12px 0!important}
 .fdr-product-hero-image img{max-height:345px!important}
 .fdr-product-information{padding:20px clamp(18px,2vw,34px) 24px!important}
@@ -603,6 +603,46 @@ body.home-page{background:var(--spm-market-canvas)}
 .fdr-size-item{padding:9px 11px!important}
 .fdr-benefit-card{padding:12px 14px!important}
 .fdr-technology-copy{padding:13px 12px!important}
+
+/* Keep product detail calls to action aligned at every viewport size. */
+.product-detail-actions,
+.fdr-detail-actions{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ width:min(100%,420px);
+ margin-top:18px;
+}
+.product-detail-actions .btn,
+.fdr-detail-actions>a{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ width:100%;
+ min-width:0;
+ min-height:44px;
+ box-sizing:border-box;
+ padding:9px 10px;
+ text-align:center;
+}
+.product-detail-content .product-detail-actions{margin-top:28px}
+.fdr-detail-footer>div{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+ width:min(100%,360px);
+}
+.fdr-detail-footer>div>a{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:100%;
+ min-width:0;
+ min-height:40px;
+ box-sizing:border-box;
+ text-align:center;
+}
 
 /* Product catalogue cards: smaller, denser and aligned like the homepage cards. */
 #product-list .product-grid{gap:13px!important}
@@ -618,14 +658,14 @@ body.home-page{background:var(--spm-market-canvas)}
 @media(max-width:992px){
  .product-detail-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:20px!important}
  .fdr-product-experience{grid-template-columns:1fr!important}
- .fdr-product-visual{min-height:360px!important;max-height:none!important}
+ .fdr-product-visual{position:relative!important;top:auto!important;min-height:360px!important;max-height:none!important}
  .fdr-product-hero-image img{max-height:255px!important}
 }
 @media(max-width:760px){
  .spm-market-bundle-image-link{flex-basis:100px}
  .spm-market-bundle-card form button{padding:8px 11px;font-size:10px}
  .product-detail-grid{grid-template-columns:1fr!important;gap:16px!important}
- .product-detail-gallery{max-width:480px;width:100%;margin-inline:auto}
+ .product-detail-gallery{position:static!important;top:auto!important;max-width:480px;width:100%;margin-inline:auto}
  .product-main-image{max-height:330px!important;aspect-ratio:1/0.72!important;padding:12px!important}
  .product-main-image img{max-height:300px}
  .product-detail-title{font-size:23px!important}
