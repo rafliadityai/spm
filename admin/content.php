@@ -25,7 +25,7 @@ $sections = [
         'label' => 'HOME',
         'title' => 'Halaman Beranda',
         'icon'  => 'fa-house',
-        'description' => 'Kelola hero, konten pengenalan perusahaan, visi, misi, dan SEO homepage.',
+        'description' => 'Kelola hero, statistik, dan SEO beranda. Profil perusahaan dikelola bersama dengan halaman Tentang Kami.',
         'public_url' => 'index.php',
         'manage' => [
             ['label' => 'Kelola Banner Hero', 'url' => 'banners.php', 'icon' => 'fa-images']
@@ -54,8 +54,16 @@ $sections = [
         'label' => 'ABOUT US',
         'title' => 'Tentang Kami',
         'icon'  => 'fa-building',
-        'description' => 'Kelola profil, visi, misi, foto perusahaan, dan metadata halaman.',
+        'description' => 'Kelola profil utama satu kali; konten ini dipakai bersama oleh beranda dan halaman Tentang Kami.',
         'public_url' => 'about.php',
+        'manage' => []
+    ],
+    'efo' => [
+        'label' => 'EFO',
+        'title' => 'EFO / Exclusive FDR Outlet',
+        'icon'  => 'fa-store',
+        'description' => 'Kelola cerita, foto galeri, alamat, koordinat peta, dan SEO halaman EFO.',
+        'public_url' => 'efo.php',
         'manage' => []
     ],
     'products' => [
@@ -229,7 +237,14 @@ if (!isset($sections[$section])) {
     $section = 'home';
 }
 
-$flashMessage = get_flash();
+if (!is_post()) {
+    if ($section === 'site') {
+        redirect(base_url('admin/settings.php'));
+    }
+    if ($section === 'navigation') {
+        redirect(base_url('admin/menus.php'));
+    }
+}
 
 if (is_post()) {
     if (!verify_csrf()) {
@@ -257,14 +272,6 @@ if (is_post()) {
                     ['key' => 'hero_subtitle', 'field' => 'hero_subtitle', 'type' => 'textarea'],
                     ['key' => 'hero_button_text', 'field' => 'hero_button_text', 'type' => 'text'],
                     ['key' => 'hero_button_url', 'field' => 'hero_button_url', 'type' => 'url'],
-                    ['key' => 'about_title', 'field' => 'about_title', 'type' => 'text'],
-                    ['key' => 'about_content', 'field' => 'about_content', 'type' => 'html'],
-                    ['key' => 'vision', 'field' => 'vision', 'type' => 'textarea'],
-                    ['key' => 'mission', 'field' => 'mission', 'type' => 'textarea'],
-                    ['key' => 'about_history_title', 'field' => 'about_history_title', 'type' => 'text'],
-                    ['key' => 'about_history_content', 'field' => 'about_history_content', 'type' => 'html'],
-                    ['key' => 'about_commitment_title', 'field' => 'about_commitment_title', 'type' => 'text'],
-                    ['key' => 'about_commitment_content', 'field' => 'about_commitment_content', 'type' => 'html'],
                     ['key' => 'stat_years', 'field' => 'stat_years', 'type' => 'text'],
                     ['key' => 'stat_partners', 'field' => 'stat_partners', 'type' => 'text'],
                     ['key' => 'stat_products', 'field' => 'stat_products', 'type' => 'text'],
@@ -318,6 +325,24 @@ if (is_post()) {
                 ];
                 break;
 
+            case 'efo':
+                $settingFields = [
+                    ['key' => 'efo_meta_title', 'field' => 'efo_meta_title', 'type' => 'text'],
+                    ['key' => 'efo_meta_description', 'field' => 'efo_meta_description', 'type' => 'textarea'],
+                    ['key' => 'efo_page_heading', 'field' => 'efo_page_heading', 'type' => 'text'],
+                    ['key' => 'efo_page_intro', 'field' => 'efo_page_intro', 'type' => 'textarea'],
+                    ['key' => 'efo_story_heading', 'field' => 'efo_story_heading', 'type' => 'text'],
+                    ['key' => 'efo_story_content', 'field' => 'efo_story_content', 'type' => 'textarea'],
+                    ['key' => 'efo_gallery_heading', 'field' => 'efo_gallery_heading', 'type' => 'text'],
+                    ['key' => 'efo_gallery_description', 'field' => 'efo_gallery_description', 'type' => 'textarea'],
+                    ['key' => 'efo_exterior_caption', 'field' => 'efo_exterior_caption', 'type' => 'text'],
+                    ['key' => 'efo_interior_caption', 'field' => 'efo_interior_caption', 'type' => 'text'],
+                    ['key' => 'efo_address', 'field' => 'efo_address', 'type' => 'text'],
+                    ['key' => 'efo_latitude', 'field' => 'efo_latitude', 'type' => 'number'],
+                    ['key' => 'efo_longitude', 'field' => 'efo_longitude', 'type' => 'number'],
+                ];
+                break;
+
             case 'products':
                 $settingFields = [
                     ['key' => 'products_page_title', 'field' => 'products_page_title', 'type' => 'text'],
@@ -353,6 +378,22 @@ if (is_post()) {
                 break;
         }
 
+        if ($postedSection === 'efo') {
+            $latitude = trim(post_string('efo_latitude'));
+            $longitude = trim(post_string('efo_longitude'));
+            if (($latitude === '') !== ($longitude === '')) {
+                throw new RuntimeException('Latitude dan longitude harus diisi berpasangan.');
+            }
+            if ($latitude !== '' && (
+                !is_numeric($latitude)
+                || !is_numeric($longitude)
+                || abs((float)$latitude) > 90
+                || abs((float)$longitude) > 180
+            )) {
+                throw new RuntimeException('Koordinat peta EFO tidak valid.');
+            }
+        }
+
         foreach ($settingFields as $field) {
             $value = trim(post_string($field['field']));
             if ($field['key'] === 'site_url' && $value !== '') {
@@ -365,13 +406,14 @@ if (is_post()) {
         }
 
         $imageFields = [];
-        if ($postedSection === 'home') {
+        if ($postedSection === 'about') {
             $imageFields = [
                 ['key' => 'about_image', 'field' => 'about_image', 'upload_field' => 'about_image_upload'],
             ];
-        } elseif ($postedSection === 'about') {
+        } elseif ($postedSection === 'efo') {
             $imageFields = [
-                ['key' => 'about_image', 'field' => 'about_image', 'upload_field' => 'about_image_upload'],
+                ['key' => 'efo_exterior_image', 'field' => 'efo_exterior_image', 'upload_field' => 'efo_exterior_image_upload'],
+                ['key' => 'efo_interior_image', 'field' => 'efo_interior_image', 'upload_field' => 'efo_interior_image_upload'],
             ];
         }
 
@@ -559,6 +601,14 @@ function content_value(string $key, string $default = ''): string
 }
 
 $aboutImage = content_value('about_image');
+$efoExteriorImage = content_value('efo_exterior_image', 'uploads/general/gedung-star-parts-motor.webp');
+$efoInteriorImage = content_value('efo_interior_image', 'uploads/general/IMG_0690.jpg.webp');
+$efoLocation = [];
+try {
+    $efoLocation = get_locations(true)[0] ?? [];
+} catch (Throwable $e) {
+    error_log('EFO editor location lookup failed: ' . $e->getMessage());
+}
 $contactImage = content_value('contact_image');
 $homeOgImage = content_value('home_og_image');
 $productsOgImage = content_value('products_og_image');
@@ -722,7 +772,15 @@ function content_admin_active(string $name, string $section): string
 
             <div class="page-grid">
                 <?php foreach ($sections as $key => $info): ?>
-                    <a class="page-card<?= content_admin_active($key, $section); ?>" href="<?= e(base_url('admin/content.php?section=' . rawurlencode($key))); ?>">
+                    <?php
+                    $sectionUrl = base_url('admin/content.php?section=' . rawurlencode($key));
+                    if ($key === 'site') {
+                        $sectionUrl = base_url('admin/settings.php');
+                    } elseif ($key === 'navigation') {
+                        $sectionUrl = base_url('admin/menus.php');
+                    }
+                    ?>
+                    <a class="page-card<?= content_admin_active($key, $section); ?>" href="<?= e($sectionUrl); ?>">
                         <div class="page-card-head"><div class="page-icon"><i class="fa-solid <?= e($info['icon']); ?>"></i></div><small><?= e($info['label']); ?></small></div>
                         <h3><?= e($info['title']); ?></h3>
                         <p><?= e($info['description']); ?></p>
@@ -752,24 +810,9 @@ function content_admin_active(string $name, string $section): string
                             <div class="form-group col-4"><label>Teks Tombol</label><input class="form-control" name="hero_button_text" value="<?= e(content_value('hero_button_text', 'Lihat Produk')); ?>"></div>
                             <div class="form-group col-8"><label>URL Tombol</label><input class="form-control" name="hero_button_url" value="<?= e(content_value('hero_button_url', 'products.php')); ?>"></div>
                         </div>
-                        <div class="subhead">Tentang Kami (digunakan bersama di Home dan About)</div>
-                        <div class="grid">
-                            <div class="form-group col-6"><label>Judul</label><input class="form-control" name="about_title" value="<?= e(content_value('about_title', 'Tentang Star Parts Motor')); ?>"></div>
-                            <div class="form-group col-6"><label>Gambar Section</label><div class="image-box"><?php if ($aboutImage !== ''): ?><img class="image-preview" src="<?= e(media_url($aboutImage)); ?>" alt="About homepage"><label class="check"><input type="checkbox" name="remove_about_image"> Hapus gambar saat simpan</label><?php else: ?><div class="image-empty">Belum ada gambar</div><?php endif; ?><input class="file-input" type="file" name="about_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Gambar ini dipakai bersama pada section Tentang di Home dan halaman About.</div></div></div>
-                            <div class="form-group col-12"><label>Konten</label><textarea class="form-control" name="about_content"><?= e(content_value('about_content')); ?></textarea><div class="small-help">Konten ini dipakai bersama pada Home dan halaman About.</div></div>
-                            <div class="form-group col-6"><label>Visi</label><textarea class="form-control" name="vision"><?= e(content_value('vision')); ?></textarea></div>
-                            <div class="form-group col-6"><label>Misi</label><textarea class="form-control" name="mission"><?= e(content_value('mission')); ?></textarea></div>
-                        </div>
-                        <div class="subhead">Komitmen (dipakai bersama di Home dan About)</div>
-                        <div class="grid">
-                            <div class="form-group col-6"><label>Judul Komitmen</label><input class="form-control" name="about_commitment_title" value="<?= e(content_value('about_commitment_title', 'Komitmen Kami')); ?>"></div>
-                            <div class="form-group col-12"><label>Isi Komitmen</label><textarea class="form-control" name="about_commitment_content"><?= e(content_value('about_commitment_content')); ?></textarea></div>
-                        </div>
-                        <div class="subhead">Perkembangan Perusahaan (dipakai bersama di Home dan About)</div>
-                        <div class="grid">
-                            <div class="form-group col-6"><label>Judul Riwayat</label><input class="form-control" name="about_history_title" value="<?= e(content_value('about_history_title', 'Membangun Distribusi yang Berkelanjutan')); ?>"></div>
-                            <div class="form-group col-12"><label>Isi Riwayat</label><textarea class="form-control" name="about_history_content"><?= e(content_value('about_history_content')); ?></textarea></div>
-                        </div>
+                        <div class="subhead">Profil Perusahaan</div>
+                        <p class="small-help">Profil, visi, misi, gambar, riwayat, dan komitmen ditampilkan bersama di beranda dan halaman Tentang Kami. Kelola dari satu editor agar isinya selalu konsisten.</p>
+                        <div class="manage-row"><a class="manage-link" href="<?= e($baseAdmin); ?>content.php?section=about"><i class="fa-solid fa-building"></i> Kelola Profil Tentang Kami</a></div>
                         <div class="subhead">Navigasi & Media</div>
                         <div class="manage-row"><a class="manage-link" href="<?= e($baseAdmin); ?>banners.php"><i class="fa-solid fa-images"></i> Kelola Banner Hero</a><a class="manage-link" href="<?= e($baseAdmin); ?>media.php"><i class="fa-solid fa-photo-film"></i> Media Library</a></div>
                                                 <div class="subhead">Statistik Homepage</div>
@@ -780,12 +823,49 @@ function content_admin_active(string $name, string $section): string
                 </form>
             <?php elseif ($section === 'about'): ?>
                 <form class="panel" method="post" enctype="multipart/form-data">
-                    <div class="panel-head"><div><h2>About Us / Tentang Kami</h2><p>Konten publik halaman About memakai settings yang sama dengan section About di Home.</p></div></div>
+                    <div class="panel-head"><div><h2>About Us / Tentang Kami</h2><p>Profil di sini juga dipakai pada beranda, jadi cukup edit dari satu tempat.</p></div></div>
                     <div class="panel-body"><?= csrf_input(); ?><input type="hidden" name="action" value="save"><input type="hidden" name="section" value="about">
                         <div class="subhead">SEO Halaman</div><div class="grid"><div class="form-group col-6"><label>SEO Title</label><input class="form-control" name="about_page_title" maxlength="255" value="<?= e(content_value('about_page_title', 'Tentang Kami | PT Star Parts Motor')); ?>"></div><div class="form-group col-6"><label>SEO Description</label><textarea class="form-control" name="about_page_description" maxlength="500"><?= e(content_value('about_page_description', content_value('site_description'))); ?></textarea></div></div>
                         <div class="subhead">Hero Halaman About</div><div class="grid"><div class="form-group col-6"><label>Judul Hero</label><input class="form-control" name="about_page_heading" maxlength="255" value="<?= e(content_value('about_page_heading', 'Membangun Distribusi Otomotif yang Lebih Baik')); ?>"></div><div class="form-group col-6"><label>Pengantar Hero</label><textarea class="form-control" name="about_page_intro" maxlength="1000"><?= e(content_value('about_page_intro', content_value('site_description', 'Kenali PT Star Parts Motor dan layanan distribusi produk otomotif.'))); ?></textarea></div></div>
                         <div class="subhead">Konten Utama</div><div class="grid"><div class="form-group col-6"><label>Judul</label><input class="form-control" name="about_title" value="<?= e(content_value('about_title', 'Tentang Star Parts Motor')); ?>"></div><div class="form-group col-6"><label>Gambar Utama</label><div class="image-box"><?php if ($aboutImage !== ''): ?><img class="image-preview" src="<?= e(media_url($aboutImage)); ?>" alt="About image"><label class="check"><input type="checkbox" name="remove_about_image"> Hapus gambar saat simpan</label><?php else: ?><div class="image-empty">Belum ada gambar</div><?php endif; ?><input class="file-input" type="file" name="about_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Tidak ada crop paksa. Gunakan kualitas gambar yang baik dan ukuran file yang wajar.</div></div></div><div class="form-group col-12"><label>Konten</label><textarea class="form-control" name="about_content"><?= e(content_value('about_content')); ?></textarea></div><div class="form-group col-6"><label>Visi</label><textarea class="form-control" name="vision"><?= e(content_value('vision')); ?></textarea></div><div class="form-group col-6"><label>Misi</label><textarea class="form-control" name="mission"><?= e(content_value('mission')); ?></textarea></div><div class="form-group col-6"><label>Judul Riwayat</label><input class="form-control" name="about_history_title" value="<?= e(content_value('about_history_title', 'Membangun Distribusi yang Berkelanjutan')); ?>"></div><div class="form-group col-6"><label>Judul Komitmen</label><input class="form-control" name="about_commitment_title" value="<?= e(content_value('about_commitment_title', 'Komitmen Kami')); ?>"></div><div class="form-group col-6"><label>Isi Riwayat</label><textarea class="form-control" name="about_history_content"><?= e(content_value('about_history_content')); ?></textarea></div><div class="form-group col-6"><label>Isi Komitmen</label><textarea class="form-control" name="about_commitment_content"><?= e(content_value('about_commitment_content')); ?></textarea></div></div>
                         <div class="form-actions"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Simpan About</button></div>
+                    </div>
+                </form>
+            <?php elseif ($section === 'efo'): ?>
+                <form class="panel" method="post" enctype="multipart/form-data">
+                    <div class="panel-head"><div><h2>EFO / Exclusive FDR Outlet</h2><p>Kelola narasi, galeri, alamat, dan pin peta yang tampil di halaman EFO.</p></div></div>
+                    <div class="panel-body">
+                        <?= csrf_input(); ?>
+                        <input type="hidden" name="action" value="save"><input type="hidden" name="section" value="efo">
+                        <div class="subhead">SEO Halaman</div>
+                        <div class="grid">
+                            <div class="form-group col-6"><label>SEO Title</label><input class="form-control" name="efo_meta_title" maxlength="255" value="<?= e(content_value('efo_meta_title', 'EFO (Exclusive FDR Outlet) | PT Star Parts Motor')); ?>"></div>
+                            <div class="form-group col-6"><label>SEO Description</label><textarea class="form-control" name="efo_meta_description" maxlength="500"><?= e(content_value('efo_meta_description', 'Kenali EFO, toko retail Star Parts Motor di Bandung. Lihat suasana gerai dan temukan lokasinya di Jl. Soekarno Hatta No. 159.')); ?></textarea></div>
+                        </div>
+                        <div class="subhead">Judul dan Cerita</div>
+                        <div class="grid">
+                            <div class="form-group col-6"><label>Judul Hero</label><input class="form-control" name="efo_page_heading" maxlength="255" value="<?= e(content_value('efo_page_heading', 'Kenalan dengan EFO')); ?>"></div>
+                            <div class="form-group col-6"><label>Pengantar Hero</label><textarea class="form-control" name="efo_page_intro" maxlength="1000"><?= e(content_value('efo_page_intro', 'Exclusive FDR Outlet untuk pelanggan retail Star Parts Motor, berlokasi di Bandung.')); ?></textarea></div>
+                            <div class="form-group col-6"><label>Judul Cerita</label><input class="form-control" name="efo_story_heading" maxlength="255" value="<?= e(content_value('efo_story_heading', 'Toko retail untuk kebutuhan otomotifmu')); ?>"></div>
+                            <div class="form-group col-12"><label>Isi Cerita</label><textarea class="form-control" name="efo_story_content" maxlength="5000"><?= e(content_value('efo_story_content', "EFO adalah toko retail Star Parts Motor yang melayani pelanggan di Bandung. Di gerai ini, pelanggan dapat melihat pilihan ban FDR secara langsung.\n\nJika memesan melalui e-commerce website ini, pembayaran pesanan saat ini dilakukan tunai di EFO.")); ?></textarea><div class="small-help">Pisahkan paragraf dengan satu baris kosong.</div></div>
+                        </div>
+                        <div class="subhead">Galeri Foto</div>
+                        <div class="grid">
+                            <div class="form-group col-6"><label>Judul Galeri</label><input class="form-control" name="efo_gallery_heading" maxlength="255" value="<?= e(content_value('efo_gallery_heading', 'Galeri EFO')); ?>"></div>
+                            <div class="form-group col-6"><label>Deskripsi Galeri</label><textarea class="form-control" name="efo_gallery_description" maxlength="500"><?= e(content_value('efo_gallery_description', 'Lihat tampak luar gerai dan area display produk EFO.')); ?></textarea></div>
+                            <div class="form-group col-6"><label>Foto Tampak Luar</label><div class="image-box"><?php if ($efoExteriorImage !== ''): ?><img class="image-preview" src="<?= e(media_url($efoExteriorImage)); ?>" alt="Foto tampak luar EFO"><label class="check"><input type="checkbox" name="remove_efo_exterior_image"> Hapus foto saat simpan</label><?php else: ?><div class="image-empty">Belum ada foto</div><?php endif; ?><input class="file-input" type="file" name="efo_exterior_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Unggah foto baru atau pilih dari Media Library.</div></div></div>
+                            <div class="form-group col-6"><label>Foto Bagian Dalam</label><div class="image-box"><?php if ($efoInteriorImage !== ''): ?><img class="image-preview" src="<?= e(media_url($efoInteriorImage)); ?>" alt="Foto bagian dalam EFO"><label class="check"><input type="checkbox" name="remove_efo_interior_image"> Hapus foto saat simpan</label><?php else: ?><div class="image-empty">Belum ada foto</div><?php endif; ?><input class="file-input" type="file" name="efo_interior_image_upload" accept="image/jpeg,image/png,image/webp,image/gif"><div class="small-help">Unggah foto baru atau pilih dari Media Library.</div></div></div>
+                            <div class="form-group col-6"><label>Caption Foto Luar</label><input class="form-control" name="efo_exterior_caption" maxlength="255" value="<?= e(content_value('efo_exterior_caption', 'Tampak luar gerai EFO.')); ?>"></div>
+                            <div class="form-group col-6"><label>Caption Foto Dalam</label><input class="form-control" name="efo_interior_caption" maxlength="255" value="<?= e(content_value('efo_interior_caption', 'Area display ban di dalam EFO.')); ?>"></div>
+                        </div>
+                        <div class="subhead">Alamat dan Peta</div>
+                        <div class="grid">
+                            <div class="form-group col-12"><label>Alamat EFO</label><input class="form-control" name="efo_address" maxlength="500" value="<?= e(content_value('efo_address', 'Jl. Soekarno Hatta No. 159, Bandung')); ?>"></div>
+                            <div class="form-group col-6"><label>Latitude</label><input class="form-control" type="number" step="any" name="efo_latitude" value="<?= e(content_value('efo_latitude', (string)($efoLocation['latitude'] ?? ''))); ?>"></div>
+                            <div class="form-group col-6"><label>Longitude</label><input class="form-control" type="number" step="any" name="efo_longitude" value="<?= e(content_value('efo_longitude', (string)($efoLocation['longitude'] ?? ''))); ?>"></div>
+                            <div class="form-group col-12"><div class="small-help">Peta memakai koordinat ini sebagai pin lokasi, bukan hasil pencarian teks alamat. Isi latitude dan longitude dari titik EFO yang benar; kosongkan keduanya untuk kembali memakai koordinat utama di menu Lokasi.</div></div>
+                        </div>
+                        <div class="form-actions"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i>Simpan Halaman EFO</button><a class="btn btn-light" href="<?= e(site_url('efo.php')); ?>" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i>Lihat halaman</a></div>
                     </div>
                 </form>
             <?php elseif ($section === 'products'): ?>

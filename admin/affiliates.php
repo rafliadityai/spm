@@ -136,6 +136,28 @@ if ($ready) {
 $siteName = (string)get_setting('site_name','PT Star Parts Motor');
 ?>
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Affiliate | <?=e($siteName)?></title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><style>
+body .admin-main,
+body .aff-panel,
+body .aff-grid-two > .aff-panel {
+    min-width: 0;
+}
+
+body .aff-table-wrap {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+body .aff-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1050px) {
+    body .aff-grid-two {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 body{margin:0;background:#f5f7fb;color:#182337;font:14px/1.55 Inter,system-ui,sans-serif}.admin-main{padding:28px;max-width:1600px}.aff-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:8px 0 22px}.aff-head h1{margin:0}.aff-muted{color:#68758a;font-size:12px}.aff-panels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.aff-stat{background:#fff;border:1px solid #e3e9f1;border-radius:13px;padding:15px}.aff-stat span{display:block;font-size:11px;color:#6d788a;font-weight:800}.aff-stat strong{display:block;font-size:22px;margin-top:5px}.aff-panel{background:#fff;border:1px solid #e3e9f1;border-radius:15px;padding:20px;margin:16px 0;box-shadow:0 6px 20px rgba(15,23,42,.035)}.aff-panel h2{margin:0 0 10px;font-size:17px}.aff-table-wrap{overflow:auto}.aff-table{width:100%;border-collapse:collapse;min-width:800px}.aff-table th,.aff-table td{padding:10px 9px;text-align:left;vertical-align:middle;border-bottom:1px solid #edf0f4;font-size:11px}.aff-table th{color:#748197;text-transform:uppercase;font-size:9px;letter-spacing:.06em}.aff-table small{display:block;color:#8792a3;font-size:10px}.aff-pill{display:inline-flex;border-radius:30px;padding:4px 8px;background:#eef1f5;font-size:9px;font-weight:900}.aff-pill.approved,.aff-pill.paid{background:#e7f7ed;color:#17633d}.aff-pill.pending,.aff-pill.pending_review{background:#fff3dc;color:#875a0c}.aff-pill.rejected,.aff-pill.suspended{background:#fff0ef;color:#9e282e}.aff-form-inline{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.aff-form-inline input,.aff-form-inline select{max-width:120px;height:31px;border:1px solid #d3dae5;border-radius:7px;padding:5px 7px;font-size:10px}.aff-btn{border:0;border-radius:7px;background:#c82027;color:#fff;padding:8px 10px;font-size:10px;font-weight:850;cursor:pointer}.aff-btn.secondary{background:#34445a}.aff-btn.green{background:#18794e}.aff-grid-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.aff-message{padding:11px 14px;border-radius:9px;margin:12px 0;font-size:12px}.aff-message.error{background:#fff0ef;color:#98282e}.aff-message.success{background:#eaf8ef;color:#17643b}.aff-add-form{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.3fr auto;gap:9px;align-items:end}.aff-add-form label{font-size:11px;font-weight:800}.aff-add-form input,.aff-add-form select{display:block;width:100%;height:38px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px}.aff-note{font-size:11px;color:#778397;line-height:1.7}@media(max-width:1050px){.admin-main{padding:18px}.aff-panels{grid-template-columns:repeat(2,1fr)}.aff-add-form{grid-template-columns:1fr 1fr}.aff-add-form button{align-self:end}.aff-grid-two{grid-template-columns:1fr}}@media(max-width:620px){.aff-panels{grid-template-columns:1fr 1fr}.aff-panel{padding:14px}.aff-add-form{grid-template-columns:1fr}.aff-add-form button{width:100%}}
 </style></head><body>
 <?php render_admin_sidebar_assets(); render_admin_sidebar('affiliates.php'); ?>

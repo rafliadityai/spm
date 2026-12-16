@@ -101,6 +101,20 @@ try {
 $pageTitle='Seller Center';
 ?>
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seller Center | Starparts</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
+body .seller-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+body .seller-grid > .seller-card {
+    min-width: 0;
+}
+
+@media (max-width: 1000px) {
+    body .seller-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192538;font:14px/1.5 Inter,Arial,sans-serif}.seller-main{margin-left:260px;padding:28px;max-width:1600px}.seller-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.seller-head h1{margin:0;font-size:28px}.seller-head p{margin:4px 0;color:#68778b}.seller-links{display:flex;gap:8px;flex-wrap:wrap}.seller-links a{padding:9px 12px;border-radius:9px;background:#fff;border:1px solid #e1e7ef;color:#34445a;text-decoration:none;font-weight:750;font-size:12px}.seller-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.seller-card{background:#fff;border:1px solid #e5eaf1;border-radius:15px;padding:18px;box-shadow:0 7px 22px #16264008}.seller-card h2{margin:0 0 5px;font-size:17px}.seller-muted{color:#718096;font-size:12px;margin:0 0 14px}.seller-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.seller-form label{display:grid;gap:5px;font-weight:750;font-size:11px}.seller-form input,.seller-form select,.seller-form textarea{width:100%;border:1px solid #dbe2eb;border-radius:8px;padding:9px;font:inherit;font-size:12px}.seller-form textarea{min-height:85px}.seller-wide{grid-column:1/-1}.seller-btn{border:0;border-radius:8px;background:#c82027;color:#fff;padding:10px 14px;font-size:12px;font-weight:850;cursor:pointer}.seller-alert{padding:12px 14px;border-radius:9px;margin:12px 0;font-size:12px}.seller-alert.error{background:#fff0ef;color:#94262d}.seller-alert.ok{background:#e8f8ef;color:#17663e}.seller-table{width:100%;border-collapse:collapse;font-size:11px}.seller-table th,.seller-table td{padding:9px;border-bottom:1px solid #edf0f5;text-align:left}.seller-table th{color:#718096}.seller-items{max-height:200px;overflow:auto;border:1px solid #e2e8f0;border-radius:9px;padding:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.seller-items label{display:flex;gap:6px;align-items:flex-start;font-weight:600;font-size:10px}.seller-items input{width:auto;margin-top:2px}.seller-links-small{font-size:10px;color:#c82027;text-decoration:none;font-weight:800}.seller-toggle{display:flex;align-items:center;gap:8px}.seller-span{grid-column:1/-1}.seller-table-wrap{overflow:auto}@media(max-width:1000px){.seller-main{margin-left:0;padding:18px}.seller-grid{grid-template-columns:1fr}}@media(max-width:600px){.seller-form{grid-template-columns:1fr}.seller-span,.seller-wide{grid-column:auto}.seller-items{grid-template-columns:1fr}.seller-head{align-items:flex-start;flex-direction:column}}
 </style></head><body><?php render_admin_sidebar_assets();render_admin_sidebar('seller-center.php'); ?><main class="seller-main"><header class="seller-head"><div><h1>Seller Center</h1><p>Kelola etalase, paket bundling, flash sale, banner, affiliate, dan jadwal pencairan.</p></div><nav class="seller-links"><a href="<?=e(base_url('admin/banners.php'))?>">Banner</a><a href="<?=e(base_url('admin/affiliates.php'))?>">Affiliate</a><a href="<?=e(site_url())?>" target="_blank" rel="noopener">Lihat toko ↗</a></nav></header>
 <?php if($error): ?><div class="seller-alert error"><?=e($error)?></div><?php endif; ?><?php if($message): ?><div class="seller-alert ok"><?=e($message)?></div><?php endif; ?>

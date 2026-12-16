@@ -425,33 +425,6 @@ $settingGroups = [
         ]
     ],
 
-    'about' => [
-        'label' => 'Tentang Perusahaan',
-        'icon'  => 'fa-circle-info',
-        'items' => [
-            'about_title' => [
-                'label' => 'Judul Tentang Kami',
-                'type'  => 'text',
-                'placeholder' => 'Tentang Star Parts Motor'
-            ],
-            'about_content' => [
-                'label' => 'Konten Tentang Kami',
-                'type'  => 'textarea',
-                'placeholder' => 'Profil perusahaan...'
-            ],
-            'vision' => [
-                'label' => 'Visi',
-                'type'  => 'textarea',
-                'placeholder' => 'Visi perusahaan...'
-            ],
-            'mission' => [
-                'label' => 'Misi',
-                'type'  => 'textarea',
-                'placeholder' => 'Misi perusahaan...'
-            ]
-        ]
-    ],
-
     'social' => [
         'label' => 'Media Sosial',
         'icon'  => 'fa-share-nodes',
@@ -480,28 +453,6 @@ $settingGroups = [
                 'label' => 'TikTok',
                 'type'  => 'url',
                 'placeholder' => 'https://tiktok.com/@...'
-            ]
-        ]
-    ],
-
-    'seo' => [
-        'label' => 'SEO Website',
-        'icon'  => 'fa-magnifying-glass',
-        'items' => [
-            'meta_title' => [
-                'label' => 'Meta Title',
-                'type'  => 'text',
-                'placeholder' => 'Star Parts Motor'
-            ],
-            'meta_description' => [
-                'label' => 'Meta Description',
-                'type'  => 'textarea',
-                'placeholder' => 'Deskripsi website untuk mesin pencari...'
-            ],
-            'meta_keywords' => [
-                'label' => 'Meta Keywords',
-                'type'  => 'text',
-                'placeholder' => 'ban motor, FDR, distributor ban, sparepart'
             ]
         ]
     ],
@@ -1161,6 +1112,22 @@ $flash = get_flash();
             border-bottom: 1px solid var(--border);
         }
 
+        .content-center-head {
+            flex-wrap: wrap;
+        }
+
+        .content-center-copy {
+            flex: 1 1 220px;
+            min-width: 0;
+        }
+
+        .content-center-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-left: auto;
+        }
+
         .setting-head-icon {
             width: 42px;
             height: 42px;
@@ -1442,6 +1409,26 @@ $flash = get_flash();
                 padding: 12px 15px;
             }
 
+            .admin-topbar .topbar-title h2 {
+                font-size: 15px;
+                white-space: nowrap;
+            }
+
+            .admin-topbar .topbar-title p {
+                display: none;
+            }
+
+            .admin-topbar > .btn-light {
+                flex: 0 0 42px;
+                justify-content: center;
+                padding: 0;
+                font-size: 0;
+            }
+
+            .admin-topbar > .btn-light i {
+                font-size: 14px;
+            }
+
             .admin-content {
                 padding: 15px;
             }
@@ -1456,6 +1443,15 @@ $flash = get_flash();
 
             .setting-head {
                 padding: 17px 16px;
+            }
+
+            .content-center-actions {
+                width: 100%;
+                margin-left: 55px;
+            }
+
+            .content-center-actions .btn {
+                flex: 1 1 160px;
             }
 
             .form-grid {
@@ -1786,12 +1782,34 @@ $flash = get_flash();
                     </h1>
 
                     <p>
-                        Atur identitas perusahaan, kontak, sosial media,
-                        SEO, informasi perusahaan, dan logo website.
+                        Atur identitas, kontak, media sosial, informasi distribusi,
+                        dan logo. Konten halaman serta SEO dikelola di Content Center.
                     </p>
 
                 </div>
 
+            </div>
+
+            <div class="setting-card">
+                <div class="setting-head content-center-head">
+                    <div class="setting-head-icon">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+                    <div class="content-center-copy">
+                        <h3>Content Center</h3>
+                        <p>Kelola konten halaman, metadata, dan pemeriksaan SEO website.</p>
+                    </div>
+                    <div class="content-center-actions">
+                        <a class="btn btn-primary" href="<?= e(base_url('admin/content.php')); ?>">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            Buka Content Center
+                        </a>
+                        <a class="btn btn-light" href="<?= e(base_url('admin/content.php?section=seo#seo-health')); ?>">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            SEO & Health Check
+                        </a>
+                    </div>
+                </div>
             </div>
 
             <!--
@@ -2020,16 +2038,6 @@ $flash = get_flash();
                             <div class="form-grid">
 
                                 <?php
-                                $groupItems =
-                                    array_values(
-                                        $group['items']
-                                    );
-
-                                $itemKeys =
-                                    array_keys(
-                                        $group['items']
-                                    );
-
                                 foreach (
                                     $group['items']
                                     as $key => $item
@@ -2038,44 +2046,9 @@ $flash = get_flash();
 
                                     <?php
 
-                                    /*
-                                    |--------------------------------------------------------------------------
-                                    | Lebar Field
-                                    |--------------------------------------------------------------------------
-                                    */
-
-                                    if (
-                                        $item['type'] ===
-                                        'textarea'
-                                    ) {
-
-                                        $columnClass =
-                                            'col-12';
-
-                                    } elseif (
-                                        in_array(
-                                            $key,
-                                            [
-                                                'site_name',
-                                                'site_tagline',
-                                                'phone_primary',
-                                                'whatsapp',
-                                                'email',
-                                                'meta_title',
-                                                'meta_keywords'
-                                            ],
-                                            true
-                                        )
-                                    ) {
-
-                                        $columnClass =
-                                            'col-6';
-
-                                    } else {
-
-                                        $columnClass =
-                                            'col-6';
-                                    }
+                                    $columnClass = $item['type'] === 'textarea'
+                                        ? 'col-12'
+                                        : 'col-6';
 
                                     ?>
 
@@ -2484,10 +2457,6 @@ document.addEventListener(
 
         [
             'site_description',
-            'about_content',
-            'vision',
-            'mission',
-            'meta_description',
             'distribution_content'
         ].forEach(
             function (id) {

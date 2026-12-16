@@ -4,54 +4,97 @@ declare(strict_types=1);
 
 function admin_sidebar_items(): array
 {
-    $items = [
-        ['dashboard.php', 'fa-solid fa-gauge-high', 'Dashboard', null],
-        ['banners.php', 'fa-solid fa-images', 'Banner', null],
-        ['products.php', 'fa-solid fa-box-open', 'Produk', null],
-        ['ecommerce.php', 'fa-solid fa-cart-shopping', 'Ecommerce', null],
-        ['affiliates.php', 'fa-solid fa-bullhorn', 'Affiliate', null],
-        ['fdr-details.php', 'fa-solid fa-motorcycle', 'Konten Detail Ban', null],
-        ['categories.php', 'fa-solid fa-layer-group', 'Kategori', null],
-        ['brands.php', 'fa-solid fa-tags', 'Brand', null],
-        ['posts.php', 'fa-solid fa-newspaper', 'Berita', null],
-        ['media.php', 'fa-solid fa-photo-film', 'Media', null],
-        ['locations.php', 'fa-solid fa-location-dot', 'Lokasi', null],
-        ['messages.php', 'fa-solid fa-envelope', 'Pesan', null],
-    ];
-
-    $websiteItems = [
-        ['pages.php', 'fa-regular fa-file-lines', 'Halaman', null],
-        ['careers.php', 'fa-solid fa-briefcase', 'Lowongan Karir', null],
-        ['menus.php', 'fa-solid fa-bars', 'Menu Website', null],
-        ['settings.php', 'fa-solid fa-sliders', 'Pengaturan', null],
-        ['testimonials.php', 'fa-solid fa-comment-dots', 'Testimoni', null],
-        ['security.php', 'fa-solid fa-shield-halved', 'Security', null],
-    ];
-
     $admin = function_exists('current_admin') ? current_admin() : null;
     $role = strtolower((string) ($admin['role'] ?? $_SESSION['admin_role'] ?? 'admin'));
     if ($role === 'seller') {
         return [[
-            ['seller-center.php', 'fa-solid fa-store', 'Seller Center', null],
-            ['banners.php', 'fa-solid fa-images', 'Banner & Promo', null],
-            ['affiliates.php', 'fa-solid fa-bullhorn', 'Affiliate', null],
-        ], []];
-    }
-    if ($role === 'superadmin') {
-        $websiteItems[] = ['users.php', 'fa-solid fa-users-gear', 'Admin Users', null];
+            'label' => 'Toko',
+            'items' => [
+                ['seller-center.php', 'fa-solid fa-store', 'Seller Center'],
+            ],
+        ], [
+            'label' => 'Promosi',
+            'items' => [
+                ['banners.php', 'fa-solid fa-images', 'Banner & Promo'],
+                ['affiliates.php', 'fa-solid fa-bullhorn', 'Affiliate'],
+            ],
+        ]];
     }
 
-    return [$items, $websiteItems];
+    $groups = [
+        [
+            'label' => 'Utama',
+            'items' => [
+                ['dashboard.php', 'fa-solid fa-gauge-high', 'Dashboard'],
+            ],
+        ],
+        [
+            'label' => 'Katalog',
+            'items' => [
+                ['products.php', 'fa-solid fa-box-open', 'Produk'],
+                ['categories.php', 'fa-solid fa-layer-group', 'Kategori'],
+                ['brands.php', 'fa-solid fa-tags', 'Brand'],
+                ['fdr-details.php', 'fa-solid fa-motorcycle', 'Konten Detail Ban'],
+            ],
+        ],
+        [
+            'label' => 'Operasional & Partner',
+            'items' => [
+                ['ecommerce.php', 'fa-solid fa-cart-shopping', 'Ecommerce'],
+                ['affiliates.php', 'fa-solid fa-bullhorn', 'Affiliate'],
+                ['locations.php', 'fa-solid fa-location-dot', 'Lokasi'],
+                ['messages.php', 'fa-solid fa-envelope', 'Pesan'],
+            ],
+        ],
+        [
+            'label' => 'Konten & Media',
+            'items' => [
+                ['banners.php', 'fa-solid fa-images', 'Banner'],
+                ['posts.php', 'fa-solid fa-newspaper', 'Berita'],
+                ['media.php', 'fa-solid fa-photo-film', 'Media'],
+                ['testimonials.php', 'fa-solid fa-comment-dots', 'Testimoni'],
+            ],
+        ],
+        [
+            'label' => 'Website',
+            'items' => [
+                ['pages.php', 'fa-regular fa-file-lines', 'Halaman'],
+                ['careers.php', 'fa-solid fa-briefcase', 'Lowongan Karir'],
+                ['menus.php', 'fa-solid fa-bars', 'Menu Website'],
+                ['settings.php', 'fa-solid fa-sliders', 'Pengaturan'],
+                ['content.php', 'fa-solid fa-pen-ruler', 'Content Center'],
+            ],
+        ],
+        [
+            'label' => 'Administrasi',
+            'items' => [
+                ['security.php', 'fa-solid fa-shield-halved', 'Security'],
+            ],
+        ],
+    ];
+
+    if ($role === 'superadmin') {
+        $groups[count($groups) - 1]['items'][] = [
+            'users.php',
+            'fa-solid fa-users-gear',
+            'Admin Users',
+        ];
+    }
+
+    return $groups;
 }
 
 function render_admin_sidebar(string $activePage): void
 {
-    [$items, $websiteItems] = admin_sidebar_items();
+    $groups = admin_sidebar_items();
     $siteName = trim((string) get_setting('site_name', 'Star Parts Motor'));
     $logoUrl = '';
 
     if (function_exists('media_url')) {
-        $logo = trim((string) get_setting('logo', ''));
+        $logo = trim((string) get_setting('site_logo', ''));
+        if ($logo === '') {
+            $logo = trim((string) get_setting('logo', ''));
+        }
         $logoUrl = $logo !== '' ? media_url($logo) : '';
     }
 
@@ -84,28 +127,19 @@ function render_admin_sidebar(string $activePage): void
         </div>
 
         <nav class="spm-admin-sidebar-nav" aria-label="Navigasi admin">
-            <span class="spm-admin-sidebar-label">Main Menu</span>
-            <?php foreach ($items as [$page, $icon, $label]): ?>
-                <a
-                    href="<?= e(base_url('admin/' . $page)); ?>"
-                    class="spm-admin-sidebar-link<?= $activePage === $page ? ' active' : ''; ?>"
-                    <?= $activePage === $page ? 'aria-current="page"' : ''; ?>
-                >
-                    <i class="<?= e($icon); ?>" aria-hidden="true"></i>
-                    <span><?= e($label); ?></span>
-                </a>
-            <?php endforeach; ?>
-
-            <span class="spm-admin-sidebar-label">Website</span>
-            <?php foreach ($websiteItems as [$page, $icon, $label]): ?>
-                <a
-                    href="<?= e(base_url('admin/' . $page)); ?>"
-                    class="spm-admin-sidebar-link<?= $activePage === $page ? ' active' : ''; ?>"
-                    <?= $activePage === $page ? 'aria-current="page"' : ''; ?>
-                >
-                    <i class="<?= e($icon); ?>" aria-hidden="true"></i>
-                    <span><?= e($label); ?></span>
-                </a>
+            <?php foreach ($groups as $group): ?>
+                <?php if (empty($group['items'])) continue; ?>
+                <span class="spm-admin-sidebar-label"><?= e($group['label']); ?></span>
+                <?php foreach ($group['items'] as [$page, $icon, $label]): ?>
+                    <a
+                        href="<?= e(base_url('admin/' . $page)); ?>"
+                        class="spm-admin-sidebar-link<?= $activePage === $page ? ' active' : ''; ?>"
+                        <?= $activePage === $page ? 'aria-current="page"' : ''; ?>
+                    >
+                        <i class="<?= e($icon); ?>" aria-hidden="true"></i>
+                        <span><?= e($label); ?></span>
+                    </a>
+                <?php endforeach; ?>
             <?php endforeach; ?>
         </nav>
     </aside>
@@ -139,7 +173,7 @@ function render_admin_sidebar_assets(): void
     <style>
         .spm-admin-sidebar-toggle {
             position: fixed;
-            z-index: 100;
+            z-index: 1210;
             left: 276px;
             top: 18px;
             width: 42px;
@@ -157,7 +191,7 @@ function render_admin_sidebar_assets(): void
         .spm-admin-sidebar-toggle:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
         .spm-admin-sidebar {
             position: fixed;
-            z-index: 80;
+            z-index: 1200;
             left: 0;
             top: 0;
             bottom: 0;
@@ -187,7 +221,6 @@ function render_admin_sidebar_assets(): void
         .spm-admin-sidebar-link:focus-visible { outline: 3px solid #fca5a5; outline-offset: 3px; }
         .spm-admin-sidebar-overlay { display: none; }
 
-        /* Legacy sidebars are hidden while pages migrate to this shared template. */
         aside.admin-sidebar,
         aside.sidebar,
         aside.side {
@@ -304,13 +337,16 @@ function render_admin_sidebar_assets(): void
         }
 
         @media (max-width: 900px) {
+            body.spm-admin-has-header-toggle .spm-admin-sidebar-toggle {
+                display: none;
+            }
             .spm-admin-sidebar-toggle {
                 left: 14px;
                 top: 14px;
             }
             .spm-admin-sidebar { transform: translateX(-100%); transition: transform .2s ease; box-shadow: 18px 0 40px rgba(15,23,42,.18); }
             .spm-admin-sidebar.open { transform: translateX(0); }
-            .spm-admin-sidebar-overlay.show { display: block; position: fixed; z-index: 79; inset: 0; background: rgba(15,23,42,.45); }
+            .spm-admin-sidebar-overlay.show { display: block; position: fixed; z-index: 1190; inset: 0; background: rgba(15,23,42,.45); }
             .admin-layout > .main,
             .layout > .main,
             .admin-shell > .admin-main,
@@ -346,7 +382,28 @@ function render_admin_sidebar_assets(): void
             var sidebar = document.getElementById('spm-admin-sidebar');
             var overlay = document.getElementById('spm-admin-sidebar-overlay');
             var toggle = document.getElementById('spm-admin-sidebar-toggle');
+            var legacyToggleSelector = '.admin-mobile-toggle, .mobile-toggle, .mobile-sidebar-toggle, .mobile-sidebar-button';
             if (!sidebar) return;
+
+            var legacyToggles = document.querySelectorAll(legacyToggleSelector);
+            if (legacyToggles.length) {
+                document.body.classList.add('spm-admin-has-header-toggle');
+                legacyToggles.forEach(function (legacyToggle) {
+                    legacyToggle.setAttribute('aria-expanded', 'false');
+                });
+                document.addEventListener('click', function (event) {
+                    var target = event.target;
+                    if (!(target instanceof Element) || !target.closest(legacyToggleSelector) || !toggle) return;
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    toggle.click();
+                    var expanded = toggle.getAttribute('aria-expanded') === 'true';
+                    legacyToggles.forEach(function (legacyToggle) {
+                            legacyToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                            legacyToggle.setAttribute('aria-label', expanded ? 'Tutup menu' : 'Buka menu');
+                    });
+                }, true);
+            }
 
             if (!window.matchMedia('(max-width: 900px)').matches) {
                 var collapsed = false;
@@ -369,8 +426,17 @@ function render_admin_sidebar_assets(): void
                 if (window.matchMedia('(max-width: 900px)').matches) {
                     if (toggle) toggle.setAttribute('aria-expanded', 'false');
                     if (toggle) toggle.setAttribute('aria-label', 'Buka sidebar');
+                    legacyToggles.forEach(function (legacyToggle) {
+                        legacyToggle.setAttribute('aria-expanded', 'false');
+                        legacyToggle.setAttribute('aria-label', 'Buka menu');
+                    });
                 }
-                if (restoreFocus && toggle) toggle.focus();
+                if (restoreFocus) {
+                    var focusTarget = window.matchMedia('(max-width: 900px)').matches && legacyToggles.length
+                        ? legacyToggles[0]
+                        : toggle;
+                    if (focusTarget) focusTarget.focus();
+                }
             }
 
             if (toggle) {

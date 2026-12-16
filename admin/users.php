@@ -136,15 +136,119 @@ $formIsEditing = $editUser !== null || ($submittedUser !== null && (int) $submit
 <title><?= e($pageTitle); ?> | <?= e((string)get_setting('site_name', SITE_NAME)); ?></title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--line:#e5e7eb;--text:#111827;--muted:#6b7280;--primary:#111827;--danger:#b91c1c}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px}.title h1{margin:0 0 5px;font-size:28px}.title p{margin:0;color:var(--muted)}.nav{display:flex;flex-wrap:wrap;gap:8px}.nav a,.btn{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);text-decoration:none;font-size:13px}.grid{display:grid;grid-template-columns:360px 1fr;gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 24px rgba(15,23,42,.04)}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:18px}.panel-body{padding:20px}.field{margin-bottom:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #d1d5db;border-radius:10px;font:inherit;background:#fff}.check{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:15px}.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);cursor:pointer}.btn-secondary{background:#f3f4f6}.alert{padding:13px 15px;border-radius:10px;margin-bottom:16px;font-size:13px}.success{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}.danger{background:#fef2f2;color:var(--danger);border:1px solid #fecaca}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.table th{background:#f8fafc;color:var(--muted);font-size:11px;text-transform:uppercase}.badge{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:700}.active{background:#dcfce7;color:#166534}.inactive{background:#f3f4f6;color:#6b7280}.role{background:#eef2ff;color:#3730a3}.muted{color:var(--muted)}@media(max-width:900px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
-.nav a,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);text-decoration:none;font-size:13px}.grid{display:grid;grid-template-columns:360px 1fr;gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 24px rgba(15,23,42,.04);scroll-margin-top:24px}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line)}.panel-head h2{margin:0;font-size:18px}.panel-body{padding:20px}.field{margin-bottom:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:11px 12px;border:1px solid #d1d5db;border-radius:10px;font:inherit;background:#fff}.check{display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:15px}.btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);cursor:pointer}.btn-secondary{background:#f3f4f6}.btn-secondary:hover,.nav a:hover{border-color:#9ca3af}.alert{padding:13px 15px;border-radius:10px;margin-bottom:16px;font-size:13px}.success{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}.danger{background:#fef2f2;color:var(--danger);border:1px solid #fecaca}.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{padding:11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.table th{background:#f8fafc;color:var(--muted);font-size:11px;text-transform:uppercase}.badge{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:700}.active{background:#dcfce7;color:#166534}.inactive{background:#f3f4f6;color:#6b7280}.role{background:#eef2ff;color:#3730a3}.muted{color:var(--muted)}@media(max-width:900px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.wrap{padding:18px 12px}.table{min-width:720px}}
+:root {
+    --bg: #f5f7fb;
+    --line: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --primary: #111827;
+    --danger: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.title h1 { margin: 0 0 5px; font-size: 28px; }
+.title p { margin: 0; color: var(--muted); }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.nav a,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.grid > .panel { min-width: 0; }
+
+.panel {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 7px 24px rgba(15,23,42,.04);
+    scroll-margin-top: 24px;
+}
+
+.panel-head { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.panel-head h2 { margin: 0; font-size: 18px; }
+.panel-body { min-width: 0; padding: 20px; }
+.field { margin-bottom: 13px; }
+.field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+}
+
+.check { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; font-size: 13px; }
+.btn-primary { border-color: var(--primary); background: var(--primary); color: #fff; cursor: pointer; }
+.btn-secondary { background: #f3f4f6; }
+.btn-secondary:hover, .nav a:hover { border-color: #9ca3af; }
+.alert { margin-bottom: 16px; padding: 13px 15px; border-radius: 10px; font-size: 13px; }
+.success { border: 1px solid #a7f3d0; background: #ecfdf5; color: #047857; }
+.danger { border: 1px solid #fecaca; background: #fef2f2; color: var(--danger); }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+.table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 12px; }
+.table th, .table td { padding: 11px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.table th { background: #f8fafc; color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.badge { display: inline-flex; padding: 5px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+.active { background: #dcfce7; color: #166534; }
+.inactive { background: #f3f4f6; color: #6b7280; }
+.role { background: #eef2ff; color: #3730a3; }
+.muted { color: var(--muted); }
+
+@media (max-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .top { align-items: flex-start; flex-direction: column; }
+    .wrap { padding: 18px 12px; }
+}
 </style>
 </head>
 <body>
 <?php render_admin_sidebar_assets(); ?>
 <?php render_admin_sidebar('users.php'); ?>
 <div class="wrap spm-shift">
-<div class="top"><div class="title"><h1><i class="fa-solid fa-users-gear"></i> Admin Users</h1><p>Kelola akun administrator. Hanya superadmin yang dapat mengakses halaman ini.</p></div><div class="nav"><a href="<?= e(base_url('admin/dashboard.php')); ?>"><i class="fa-solid fa-gauge-high"></i> Dashboard</a><a href="<?= e(base_url('admin/security.php')); ?>"><i class="fa-solid fa-shield-halved"></i> Security</a><a href="<?= e(base_url('admin/logout.php')); ?>"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div></div>
+<div class="top"><div class="title"><h1><i class="fa-solid fa-users-gear"></i> Admin Users</h1><p>Kelola akun administrator. Hanya superadmin yang dapat mengakses halaman ini.</p></div><div class="nav"><a href="<?= e(base_url('admin/logout.php')); ?>"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div></div>
 <?php if ($success): ?><div class="alert success"><i class="fa-solid fa-circle-check"></i> <?= e($success); ?></div><?php endif; ?>
 <?php if ($error): ?><div class="alert danger"><i class="fa-solid fa-triangle-exclamation"></i> <?= e($error); ?></div><?php endif; ?>
 <div class="grid">

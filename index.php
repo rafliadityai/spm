@@ -2274,6 +2274,8 @@ require_once __DIR__ . '/includes/navbar.php';
 
 </section>
 
+<?php require __DIR__ . '/includes/business-channels.php'; ?>
+
 
 <!-- =======================================================
      PRODUCT CATEGORIES
