@@ -303,6 +303,89 @@ require_once __DIR__ . '/includes/navbar.php';
 
     </section>
 
+    <?php if (!empty($careerJobs)): ?>
+        <section class="section section-light career-vacancies">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-kicker">LOWONGAN TERSEDIA</span>
+                    <h2 class="section-title">Posisi yang Sedang Dibuka</h2>
+                </div>
+
+                <div class="career-job-grid">
+                    <?php foreach ($careerJobs as $job): ?>
+                        <?php
+                        $jobTitle = trim((string) ($job['title'] ?? ''));
+                        $jobExcerpt = trim((string) ($job['excerpt'] ?? ''));
+                        $jobDescription = trim((string) ($job['description'] ?? ''));
+                        $jobPoster = trim((string) ($job['poster'] ?? ''));
+                        $jobPosterUrl = $jobPoster !== '' ? media_url($jobPoster) : '';
+                        $applicationUrl = trim((string) ($job['application_url'] ?? ''));
+                        $applicationLabel = trim((string) ($job['application_label'] ?? '')) ?: 'Lamar Sekarang';
+                        ?>
+                        <article class="career-job-card" data-aos="fade-up" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Lihat detail lowongan <?= e($jobTitle); ?>">
+                            <?php if ($jobPosterUrl !== ''): ?>
+                                <div class="career-job-card-poster">
+                                    <img src="<?= e($jobPosterUrl); ?>" alt="Poster lowongan <?= e($jobTitle); ?>" loading="lazy">
+                                </div>
+                            <?php else: ?>
+                                <div class="career-job-card-poster career-job-card-poster-empty" aria-hidden="true">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                </div>
+                            <?php endif; ?>
+                            <div class="career-job-body">
+                                <span class="career-job-kicker">LOWONGAN PEKERJAAN</span>
+                                <h3><?= e($jobTitle); ?></h3>
+                                <?php if ($jobExcerpt !== ''): ?>
+                                    <p class="career-job-excerpt"><?= e($jobExcerpt); ?></p>
+                                <?php endif; ?>
+                                <span class="career-job-more">
+                                    Lihat Selengkapnya
+                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                </span>
+                            </div>
+
+                            <template class="career-job-detail-template">
+                                <?php if ($jobPosterUrl !== ''): ?>
+                                    <div class="career-job-poster">
+                                        <img src="<?= e($jobPosterUrl); ?>" alt="<?= e($jobTitle); ?>">
+                                    </div>
+                                <?php endif; ?>
+                                <div class="career-job-detail-content">
+                                    <span class="career-job-kicker">LOWONGAN PEKERJAAN</span>
+                                    <h2 id="careerJobModalTitle"><?= e($jobTitle); ?></h2>
+                                    <?php if ($jobExcerpt !== ''): ?>
+                                        <p class="career-job-detail-excerpt"><?= e($jobExcerpt); ?></p>
+                                    <?php endif; ?>
+                                    <?php if ($jobDescription !== ''): ?>
+                                        <div class="career-job-description rich-content"><?= $jobDescription; ?></div>
+                                    <?php endif; ?>
+                                    <?php if ($applicationUrl !== ''): ?>
+                                        <a class="btn btn-primary career-apply-button"
+                                           href="<?= e($applicationUrl); ?>"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            <?= e($applicationLabel); ?>
+                                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
+                            </template>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="career-job-modal" id="careerJobModal" role="dialog" aria-modal="true" aria-labelledby="careerJobModalTitle" hidden>
+                    <div class="career-job-modal-backdrop" data-close-career-modal></div>
+                    <div class="career-job-modal-dialog">
+                        <button class="career-job-modal-close" type="button" aria-label="Tutup detail lowongan" data-close-career-modal>
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <div class="career-job-modal-content" id="careerJobModalContent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <!-- =======================================================
          CAREER INTRO
@@ -460,91 +543,6 @@ require_once __DIR__ . '/includes/navbar.php';
         </section>
 
     <?php endif; ?>
-
-    <?php if (!empty($careerJobs)): ?>
-        <section class="section section-light career-vacancies">
-            <div class="container">
-                <div class="section-header" data-aos="fade-up">
-                    <span class="section-kicker">LOWONGAN TERSEDIA</span>
-                    <h2 class="section-title">Posisi yang Sedang Dibuka</h2>
-                </div>
-
-                <div class="career-job-grid">
-                    <?php foreach ($careerJobs as $job): ?>
-                        <?php
-                        $jobTitle = trim((string) ($job['title'] ?? ''));
-                        $jobExcerpt = trim((string) ($job['excerpt'] ?? ''));
-                        $jobDescription = trim((string) ($job['description'] ?? ''));
-                        $jobPoster = trim((string) ($job['poster'] ?? ''));
-                        $jobPosterUrl = $jobPoster !== '' ? media_url($jobPoster) : '';
-                        $applicationUrl = trim((string) ($job['application_url'] ?? ''));
-                        $applicationLabel = trim((string) ($job['application_label'] ?? '')) ?: 'Lamar Sekarang';
-                        ?>
-                        <article class="career-job-card" data-aos="fade-up" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Lihat detail lowongan <?= e($jobTitle); ?>">
-                            <?php if ($jobPosterUrl !== ''): ?>
-                                <div class="career-job-card-poster">
-                                    <img src="<?= e($jobPosterUrl); ?>" alt="Poster lowongan <?= e($jobTitle); ?>" loading="lazy">
-                                </div>
-                            <?php else: ?>
-                                <div class="career-job-card-poster career-job-card-poster-empty" aria-hidden="true">
-                                    <i class="fa-solid fa-briefcase"></i>
-                                </div>
-                            <?php endif; ?>
-                            <div class="career-job-body">
-                                <span class="career-job-kicker">LOWONGAN PEKERJAAN</span>
-                                <h3><?= e($jobTitle); ?></h3>
-                                <?php if ($jobExcerpt !== ''): ?>
-                                    <p class="career-job-excerpt"><?= e($jobExcerpt); ?></p>
-                                <?php endif; ?>
-                                <span class="career-job-more">
-                                    Lihat Selengkapnya
-                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                </span>
-                            </div>
-
-                            <template class="career-job-detail-template">
-                                <?php if ($jobPosterUrl !== ''): ?>
-                                    <div class="career-job-poster">
-                                        <img src="<?= e($jobPosterUrl); ?>" alt="<?= e($jobTitle); ?>">
-                                    </div>
-                                <?php endif; ?>
-                                <div class="career-job-detail-content">
-                                    <span class="career-job-kicker">LOWONGAN PEKERJAAN</span>
-                                    <h2 id="careerJobModalTitle"><?= e($jobTitle); ?></h2>
-                                    <?php if ($jobExcerpt !== ''): ?>
-                                        <p class="career-job-detail-excerpt"><?= e($jobExcerpt); ?></p>
-                                    <?php endif; ?>
-                                    <?php if ($jobDescription !== ''): ?>
-                                        <div class="career-job-description rich-content"><?= $jobDescription; ?></div>
-                                    <?php endif; ?>
-                                    <?php if ($applicationUrl !== ''): ?>
-                                        <a class="btn btn-primary career-apply-button"
-                                           href="<?= e($applicationUrl); ?>"
-                                           target="_blank"
-                                           rel="noopener noreferrer">
-                                            <?= e($applicationLabel); ?>
-                                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                        </a>
-                                    <?php endif; ?>
-                                </div>
-                            </template>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
-
-                <div class="career-job-modal" id="careerJobModal" role="dialog" aria-modal="true" aria-labelledby="careerJobModalTitle" hidden>
-                    <div class="career-job-modal-backdrop" data-close-career-modal></div>
-                    <div class="career-job-modal-dialog">
-                        <button class="career-job-modal-close" type="button" aria-label="Tutup detail lowongan" data-close-career-modal>
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                        <div class="career-job-modal-content" id="careerJobModalContent"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
-
 
     <!-- =======================================================
          CAREER CTA
