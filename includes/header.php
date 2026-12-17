@@ -735,7 +735,4 @@ $headerSafeFavicon =
             'UTF-8'
         ); ?>"
 >
-<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
-
-
 <!-- Phase 16: oversized logo/tagline preloader removed. -->
