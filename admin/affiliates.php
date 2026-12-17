@@ -142,10 +142,37 @@ body .aff-grid-two > .aff-panel {
     min-width: 0;
 }
 
+body .admin-main {
+    max-width: 1600px;
+    padding: 32px 34px;
+}
+
 body .aff-table-wrap {
     min-width: 0;
     max-width: 100%;
     overflow-x: auto;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+}
+
+body .aff-head {
+    margin: 4px 0 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+body .aff-head h1 {
+    margin: 2px 0 4px;
+    font-size: 28px;
+}
+
+body .aff-panel {
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .045);
+}
+
+body .aff-table th {
+    background: #f8fafc;
 }
 
 body .aff-grid-two {

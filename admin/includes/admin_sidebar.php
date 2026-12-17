@@ -144,6 +144,7 @@ function render_admin_sidebar(string $activePage): void
         </nav>
     </aside>
     <div class="spm-admin-sidebar-overlay" id="spm-admin-sidebar-overlay"></div>
+    <div class="spm-admin-page-progress" aria-hidden="true"></div>
     <?php
 }
 
@@ -196,12 +197,28 @@ function render_admin_sidebar_assets(): void
             top: 0;
             bottom: 0;
             width: 260px;
+            max-width: 260px;
             display: flex;
             flex-direction: column;
             background: #111827;
             color: #fff;
             border-right: 1px solid #1f2937;
+            box-sizing: border-box;
+            zoom: 1;
+            transform: none;
+            font-size: 16px;
+            line-height: 1.55;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
+        .spm-admin-sidebar *,
+        .spm-admin-sidebar-toggle {
+            box-sizing: border-box;
+            zoom: 1;
+        }
+        .spm-admin-sidebar-nav { font-size: 16px; }
+        .spm-admin-sidebar-link { font-size: 13px; line-height: 1.55; }
+        .spm-admin-sidebar-label { font-size: 10px; line-height: 1; }
         .spm-admin-sidebar-brand { height: 78px; flex: 0 0 78px; display: flex; align-items: center; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.08); }
         .spm-admin-sidebar-brand a { display: flex; align-items: center; gap: 11px; color: #fff; text-decoration: none; min-width: 0; }
         .spm-admin-sidebar-brand img { max-width: 218px; max-height: 48px; object-fit: contain; }
@@ -220,6 +237,39 @@ function render_admin_sidebar_assets(): void
         .spm-admin-sidebar-toggle:focus-visible,
         .spm-admin-sidebar-link:focus-visible { outline: 3px solid #fca5a5; outline-offset: 3px; }
         .spm-admin-sidebar-overlay { display: none; }
+        .spm-admin-page-progress {
+            position: fixed;
+            z-index: 1300;
+            left: 260px;
+            right: 0;
+            top: 0;
+            height: 3px;
+            pointer-events: none;
+            background: linear-gradient(90deg, #dc2626 0 35%, #f97316 35% 55%, #dc2626 55% 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            opacity: 0;
+        }
+        body.spm-admin-navigating .spm-admin-page-progress {
+            opacity: 1;
+            animation: spm-admin-page-loading .75s ease-in-out infinite alternate;
+        }
+        body.spm-sidebar-collapsed .spm-admin-page-progress { left: 0; }
+        @keyframes spm-admin-page-loading {
+            from { transform: scaleX(.08); }
+            to { transform: scaleX(.72); }
+        }
+        @media (min-width: 901px) {
+            body .admin-main {
+                width: calc(100% - 260px) !important;
+                margin-left: 260px !important;
+                box-sizing: border-box;
+            }
+            body.spm-sidebar-collapsed .admin-main {
+                width: 100% !important;
+                margin-left: 0 !important;
+            }
+        }
 
         aside.admin-sidebar,
         aside.sidebar,
@@ -344,8 +394,8 @@ function render_admin_sidebar_assets(): void
                 left: 14px;
                 top: 14px;
             }
-            .spm-admin-sidebar { transform: translateX(-100%); transition: transform .2s ease; box-shadow: 18px 0 40px rgba(15,23,42,.18); }
-            .spm-admin-sidebar.open { transform: translateX(0); }
+            .spm-admin-sidebar { width: 260px; max-width: 260px; transform: translateX(-100%); transition: transform .2s ease; box-shadow: 18px 0 40px rgba(15,23,42,.18); }
+            .spm-admin-sidebar.open { transform: translateX(0) !important; }
             .spm-admin-sidebar-overlay.show { display: block; position: fixed; z-index: 1190; inset: 0; background: rgba(15,23,42,.45); }
             .admin-layout > .main,
             .layout > .main,
@@ -382,8 +432,36 @@ function render_admin_sidebar_assets(): void
             var sidebar = document.getElementById('spm-admin-sidebar');
             var overlay = document.getElementById('spm-admin-sidebar-overlay');
             var toggle = document.getElementById('spm-admin-sidebar-toggle');
+            var sidebarNav = sidebar ? sidebar.querySelector('.spm-admin-sidebar-nav') : null;
+            var sidebarScrollKey = 'spm-admin-sidebar-scroll';
             var legacyToggleSelector = '.admin-mobile-toggle, .mobile-toggle, .mobile-sidebar-toggle, .mobile-sidebar-button';
             if (!sidebar) return;
+
+            function saveSidebarScroll() {
+                if (!sidebarNav) return;
+                try {
+                    sessionStorage.setItem(sidebarScrollKey, String(sidebarNav.scrollTop));
+                } catch (error) {}
+            }
+
+            function restoreSidebarScroll() {
+                if (!sidebarNav) return;
+                var savedScroll = null;
+                try {
+                    savedScroll = sessionStorage.getItem(sidebarScrollKey);
+                } catch (error) {}
+
+                if (savedScroll !== null && savedScroll !== '') {
+                    sidebarNav.scrollTop = parseInt(savedScroll, 10) || 0;
+                }
+            }
+
+            restoreSidebarScroll();
+            window.requestAnimationFrame(restoreSidebarScroll);
+            window.addEventListener('pageshow', restoreSidebarScroll);
+            if (sidebarNav) {
+                sidebarNav.addEventListener('scroll', saveSidebarScroll, { passive: true });
+            }
 
             var legacyToggles = document.querySelectorAll(legacyToggleSelector);
             if (legacyToggles.length) {
@@ -471,8 +549,28 @@ function render_admin_sidebar_assets(): void
             });
             sidebar.querySelectorAll('a').forEach(function (link) {
                 link.addEventListener('click', function () {
+                    if (link.href && link.target !== '_blank') {
+                        saveSidebarScroll();
+                        sidebar.querySelectorAll('a').forEach(function (item) {
+                            item.classList.remove('active');
+                        });
+                        link.classList.add('active');
+                        document.body.classList.add('spm-admin-navigating');
+                    }
                     closeSidebar(false);
                 });
+                link.addEventListener('mouseenter', function () {
+                    if (link.href) {
+                        var existing = Array.prototype.some.call(document.querySelectorAll('link[rel="prefetch"]'), function (item) {
+                            return item.href === link.href;
+                        });
+                        if (existing) return;
+                        var prefetch = document.createElement('link');
+                        prefetch.rel = 'prefetch';
+                        prefetch.href = link.href;
+                        document.head.appendChild(prefetch);
+                    }
+                }, { once: true });
             });
         });
     </script>
