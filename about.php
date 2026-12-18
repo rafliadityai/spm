@@ -141,6 +141,24 @@ try {
     $brands = [];
 }
 
+$displayBrands = $brands;
+if (empty($displayBrands)) {
+    $displayBrands = [
+        [
+            'name' => 'FDR Tire',
+            'logo' => 'uploads/general/fdr-tire-logo.webp',
+            'description' => 'Materi katalog ban motor FDR 2026 yang disediakan.',
+            'website_url' => site_url('products.php#catalog')
+        ],
+        [
+            'name' => 'OSRAM',
+            'logo' => 'uploads/general/logo-osram.png',
+            'description' => 'Materi logo OSRAM yang disertakan untuk informasi produk penerangan otomotif.',
+            'website_url' => site_url('contact.php')
+        ]
+    ];
+}
+
 
 /*
 |--------------------------------------------------------------------------
@@ -1306,7 +1324,7 @@ require_once __DIR__ . '/includes/navbar.php';
     ======================================================== -->
 
     <?php if (
-        !empty($brands)
+        !empty($displayBrands)
     ): ?>
 
         <section
@@ -1352,7 +1370,7 @@ require_once __DIR__ . '/includes/navbar.php';
                 >
 
                     <?php foreach (
-                        $brands
+                        $displayBrands
                         as $brand
                     ): ?>
 
@@ -1390,7 +1408,7 @@ require_once __DIR__ . '/includes/navbar.php';
                         } elseif (str_contains($brandNameKey, 'TAYORI')) {
                             $brandWordmarkClass = 'brand-wordmark-tayori';
                         } elseif (str_contains($brandNameKey, 'RAKUDA')) {
-                            $brandWordmarkClass = 'brand-wordmark-rakuda';
+                            $brandLogo = 'uploads/general/logo-rakuda.png';
                         } else {
                             $brandLogo = trim((string) (
                                 $brand['logo']
@@ -1479,271 +1497,101 @@ require_once __DIR__ . '/includes/navbar.php';
          LOCATION
     ======================================================== -->
 
-    <?php if (
-        !empty($locations)
-    ): ?>
+    <?php if (!empty($locations)): ?>
 
-        <section
-            class="section section-dark"
-        >
+        <section class="section section-dark distribution-section">
 
             <div class="container">
 
-                <div
-                    class="about-grid distribution-grid"
-                >
+                <div class="distribution-grid">
 
-                    <div
-                        data-aos="fade-right"
-                    >
+                    <div class="distribution-content" data-aos="fade-right">
 
-                        <div
-                            class="section-kicker"
-                            style="color:#ff3a3a;"
-                        >
-                            JARINGAN
+                        <div class="section-kicker distribution-kicker">
+                            JARINGAN &amp; DISTRIBUSI
                         </div>
 
-
-                        <h2
-                            class="section-title"
-                            style="color:#fff;"
-                        >
-                            Jangkauan
-                            <span>
-                                Distribusi
-                            </span>
+                        <h2 class="section-title distribution-title">
+                            Melayani Kebutuhan
+                            <span>Partner Bisnis</span>
                         </h2>
 
-
-                        <p
-                            class="section-description"
-                            style="
-                                margin-left:0;
-                                color:rgba(255,255,255,.60);
-                            "
-                        >
-                            Star Parts Motor terus
-                            mengembangkan jaringan untuk
-                            mendukung kebutuhan partner
-                            dan pelanggan.
+                        <p class="section-description distribution-description">
+                            Star Parts Motor membangun jaringan distribusi yang mendukung kebutuhan partner dan pelanggan secara berkelanjutan.
                         </p>
 
+                        <?php
+                        $distributionLocation = $locations[0] ?? [];
+                        $latitude = trim((string) ($distributionLocation['latitude'] ?? ''));
+                        $longitude = trim((string) ($distributionLocation['longitude'] ?? ''));
+                        $locationAddress = trim((string) ($distributionLocation['address'] ?? ''));
+                        if ($locationAddress === '') {
+                            $locationAddress = $address;
+                        }
 
-                        <div
-                            style="
-                                display:flex;
-                                flex-direction:column;
-                                gap:12px;
-                                margin-top:25px;
-                            "
-                        >
+                        $hasValidCoordinates = is_numeric($latitude)
+                            && is_numeric($longitude)
+                            && abs((float) $latitude) <= 90
+                            && abs((float) $longitude) <= 180;
+                        $mapQuery = $hasValidCoordinates
+                            ? $latitude . ',' . $longitude
+                            : $locationAddress;
+                        $mapEmbedUrl = $mapQuery !== ''
+                            ? 'https://www.google.com/maps?q=' . rawurlencode($mapQuery) . '&z=16&output=embed'
+                            : '';
+                        $locationName = trim((string) ($distributionLocation['name'] ?? ''));
+                        ?>
 
-                            <?php foreach (
-                                array_slice(
-                                    $locations,
-                                    0,
-                                    4
-                                )
-                                as $location
-                            ): ?>
+                        <div class="distribution-features-list">
 
-                                <?php
-
-                                $locationName =
-                                    trim(
-                                        (string) (
-                                            $location['name']
-                                            ?? ''
-                                        )
-                                    );
-
-                                $locationAddress =
-                                    trim(
-                                        (string) (
-                                            $location['address']
-                                            ?? ''
-                                        )
-                                    );
-
-                                ?>
-
-                                <div
-                                    style="
-                                        display:flex;
-                                        align-items:flex-start;
-                                        gap:12px;
-                                    "
-                                >
-
-                                    <div
-                                        style="
-                                            width:40px;
-                                            height:40px;
-                                            flex:0 0 40px;
-                                            display:flex;
-                                            align-items:center;
-                                            justify-content:center;
-                                            border-radius:11px;
-                                            background:var(--spm-red);
-                                        "
-                                    >
-
-                                        <i
-                                            class="fa-solid fa-location-dot"
-                                        ></i>
-
-                                    </div>
-
-
-                                    <div>
-
-                                        <strong
-                                            style="
-                                                display:block;
-                                                color:#fff;
-                                                font-family:var(--spm-font);
-                                                font-size:12px;
-                                            "
-                                        >
-                                            <?= e(
-                                                $locationName !== ''
-                                                    ? $locationName
-                                                    : $siteName
-                                            ); ?>
-                                        </strong>
-
-
-                                        <?php if (
-                                            $locationAddress !== ''
-                                        ): ?>
-
-                                            <span
-                                                style="
-                                                    display:block;
-                                                    margin-top:3px;
-                                                    color:rgba(255,255,255,.54);
-                                                    font-size:10px;
-                                                    line-height:1.6;
-                                                "
-                                            >
-                                                <?= e(
-                                                    $locationAddress
-                                                ); ?>
-                                            </span>
-
-                                        <?php endif; ?>
-
-                                    </div>
-
+                            <div class="distribution-feature-row">
+                                <div class="distribution-feature-icon">
+                                    <i class="fa-solid fa-location-dot"></i>
                                 </div>
-
-                            <?php endforeach; ?>
-
-                        </div>
-
-                    </div>
-
-
-                    <div
-                        data-aos="fade-left"
-                    >
-
-                        <div
-                            style="
-                                min-height:400px;
-                                display:flex;
-                                align-items:center;
-                                justify-content:center;
-                                padding:40px;
-                                border:1px solid rgba(255,255,255,.08);
-                                border-radius:20px;
-                                background:#1b1b1b;
-                                text-align:center;
-                            "
-                        >
-
-                            <div>
-
-                                <div
-                                    style="
-                                        width:75px;
-                                        height:75px;
-                                        display:flex;
-                                        align-items:center;
-                                        justify-content:center;
-                                        margin:0 auto 20px;
-                                        background:var(--spm-red);
-                                        border-radius:20px;
-                                        color:#fff;
-                                        font-size:28px;
-                                    "
-                                >
-
-                                    <i
-                                        class="fa-solid fa-map-location-dot"
-                                    ></i>
-
+                                <div class="distribution-feature-text">
+                                    <strong>Lokasi</strong>
+                                    <span><?= e($locationAddress !== '' ? $locationAddress : 'Informasi lokasi akan diperbarui.'); ?></span>
                                 </div>
+                            </div>
 
-
-                                <h3
-                                    style="
-                                        margin-bottom:8px;
-                                        color:#fff;
-                                        font-family:var(--spm-font);
-                                        font-size:23px;
-                                        font-weight:800;
-                                    "
-                                >
-                                    Jaringan Distribusi
-                                </h3>
-
-
-                                <p
-                                    style="
-                                        max-width:390px;
-                                        margin:0 auto;
-                                        color:rgba(255,255,255,.56);
-                                        font-size:11px;
-                                        line-height:1.7;
-                                    "
-                                >
-                                    Hubungi tim Star Parts Motor
-                                    untuk mendapatkan informasi
-                                    mengenai jaringan dan kebutuhan
-                                    distribusi.
-                                </p>
-
-
-                                <?php if (
-                                    $whatsappNumber !== ''
-                                ): ?>
-
-                                    <a
-                                        href="<?= e(
-                                            $whatsappLink
-                                        ); ?>"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="btn btn-primary"
-                                        style="margin-top:22px;"
-                                    >
-
-                                        <i
-                                            class="fa-brands fa-whatsapp"
-                                        ></i>
-
-                                        Hubungi Tim Kami
-
-                                    </a>
-
-                                <?php endif; ?>
-
+                            <div class="distribution-feature-row">
+                                <div class="distribution-feature-icon">
+                                    <i class="fa-solid fa-truck"></i>
+                                </div>
+                                <div class="distribution-feature-text">
+                                    <strong>Distribusi</strong>
+                                    <span>Mendukung kebutuhan partner bisnis otomotif.</span>
+                                </div>
                             </div>
 
                         </div>
 
+                        <div class="distribution-cta">
+                            <a href="<?= e(base_url('contact.php')); ?>" class="btn btn-primary">
+                                Hubungi Kami
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="distribution-visual" data-aos="fade-left">
+                        <div class="distribution-map">
+                            <?php if ($mapEmbedUrl !== ''): ?>
+                                <iframe
+                                    src="<?= e($mapEmbedUrl); ?>"
+                                    title="Peta lokasi <?= e($locationName !== '' ? $locationName : $siteName); ?>"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    allowfullscreen
+                                ></iframe>
+                            <?php else: ?>
+                                <div class="distribution-map-empty">
+                                    <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                                    <p>Lengkapi alamat atau koordinat lokasi melalui panel admin untuk menampilkan peta.</p>
+                                </div>
+                            <?php endif; ?>
+                        </div>
                     </div>
 
                 </div>

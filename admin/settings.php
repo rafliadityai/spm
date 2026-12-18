@@ -472,6 +472,26 @@ $settingGroups = [
                 'placeholder' => 'Jelaskan cakupan distribusi perusahaan...'
             ]
         ]
+    ],
+
+    'topbar' => [
+        'label' => 'Bar Promo Atas',
+        'icon'  => 'fa-bullhorn',
+        'items' => [
+            'topbar_promo_enabled' => [
+                'label' => 'Status Bar Promo',
+                'type' => 'select',
+                'options' => [
+                    '1' => 'Aktif',
+                    '0' => 'Nonaktif'
+                ]
+            ],
+            'topbar_promo_text' => [
+                'label' => 'Teks Bar Promo',
+                'type' => 'text',
+                'placeholder' => 'Gratis Ongkir untuk pembelian minimal Rp 500.000*'
+            ]
+        ]
     ]
 
 ];
@@ -2086,6 +2106,29 @@ $flash = get_flash();
                                                 ??
                                                 ''
                                             ) ?></textarea>
+
+                                        <?php elseif (
+                                            $item['type'] ===
+                                            'select'
+                                        ): ?>
+
+                                            <select
+                                                name="<?= e($key) ?>"
+                                                id="<?= e($key) ?>"
+                                                class="form-control"
+                                            >
+                                                <?php foreach (
+                                                    ($item['options'] ?? [])
+                                                    as $optionValue => $optionLabel
+                                                ): ?>
+                                                    <option
+                                                        value="<?= e($optionValue) ?>"
+                                                        <?= (string) ($settings[$key] ?? '') === (string) $optionValue ? 'selected' : '' ?>
+                                                    >
+                                                        <?= e($optionLabel) ?>
+                                                    </option>
+                                                <?php endforeach; ?>
+                                            </select>
 
                                         <?php else: ?>
 

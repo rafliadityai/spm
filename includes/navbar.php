@@ -288,14 +288,6 @@ $navBrandLines = [
         'logo'     => 'uploads/general/logo-osram.png',
         'class'    => 'fdr-brand-osram',
     ],
-    [
-        'id'       => 'hq-federal',
-        'name'     => 'HQ Federal',
-        'label'    => 'HQ FEDERAL',
-        'url'      => 'products.php?category=hq-federal#product-list',
-        'logo'     => 'uploads/general/logo-hqfederal.png',
-        'class'    => 'fdr-brand-hqfederal',
-    ],
      [
         'id'       => 'rotary',
         'name'     => 'Rotary',
@@ -303,6 +295,14 @@ $navBrandLines = [
         'url'      => 'products.php?category=rotary#product-list',
         'logo'     => 'uploads/general/logo-rotary.png',
         'class'    => 'fdr-brand-rotary',
+    ],
+    [
+        'id'       => 'rakuda',
+        'name'     => 'Rakuda',
+        'label'    => 'RAKUDA',
+        'url'      => 'products.php?category=rakuda#product-list',
+        'logo'     => 'uploads/general/logo-rakuda.png',
+        'class'    => 'fdr-brand-rakuda',
     ],
     /*
     // Tambah brand baru cukup uncomment / copy format di bawah ini:
@@ -713,13 +713,18 @@ $navEscape = static function (
 ?>
 
 
-<!-- Marketplace-style promo information bar. Text is demo content and can be revised later. -->
+<?php
+$topbarPromoEnabled = trim((string) get_setting('topbar_promo_enabled', '0'));
+$topbarPromoText = trim((string) get_setting('topbar_promo_text', 'Gratis Ongkir untuk pembelian minimal Rp 500.000*'));
+?>
+<?php if ($topbarPromoEnabled === '1' && $topbarPromoText !== ''): ?>
 <div class="top-bar spm-market-topbar">
   <div class="container spm-market-topbar-inner">
-    <span><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> Gratis Ongkir untuk pembelian minimal Rp 500.000*</span>
+    <span><i class="fa-solid fa-truck-fast" aria-hidden="true"></i> <?= e($topbarPromoText); ?></span>
     <strong>#StarPartsMotor</strong>
   </div>
 </div>
+<?php endif; ?>
 
 <!-- =========================================================
      MAIN HEADER
