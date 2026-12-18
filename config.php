@@ -18,6 +18,9 @@ declare(strict_types=1);
 
 $starpartsLocalConfig = [];
 $starpartsLocalConfigFile = __DIR__ . '/config.local.php';
+if (!is_file($starpartsLocalConfigFile) && is_file(__DIR__ . '/config/config.local.php')) {
+    $starpartsLocalConfigFile = __DIR__ . '/config/config.local.php';
+}
 if (is_file($starpartsLocalConfigFile) && is_readable($starpartsLocalConfigFile)) {
     $starpartsLoadedConfig = require $starpartsLocalConfigFile;
     if (is_array($starpartsLoadedConfig)) {

@@ -1659,94 +1659,6 @@ require_once __DIR__ . '/includes/navbar.php';
 })();
 </script>
 
-<!-- Phase 16: obsolete brand ticker removed; statistics remain below hero. -->
-
-<!-- =======================================================
-     COMPANY STATS
-======================================================== -->
-
-<?php if (!empty($companyStats)): ?>
-
-<section
-    class="stats-section"
->
-
-    <div class="container">
-
-        <div
-            class="stats-wrapper"
-        >
-
-            <?php foreach (
-                $companyStats
-                as $stat
-            ): ?>
-
-                <?php
-
-                $number =
-                    trim(
-                        (string)
-                        (
-                            $stat['number_value']
-                            ?? ''
-                        )
-                    );
-
-                $label =
-                    trim(
-                        (string)
-                        (
-                            $stat['label']
-                            ?? ''
-                        )
-                    );
-
-                if (
-                    $number === ''
-                ) {
-                    $number = '0';
-                }
-
-                ?>
-
-                <div
-                    class="stat-item"
-                    data-aos="fade-up"
-                >
-
-                    <span
-                        class="stat-number"
-                        data-counter="<?= e(
-                            $number
-                        ); ?>"
-                    >
-                        <?= e(
-                            $number
-                        ); ?>
-                    </span>
-
-                    <span
-                        class="stat-label"
-                    >
-                        <?= e(
-                            $label
-                        ); ?>
-                    </span>
-
-                </div>
-
-            <?php endforeach; ?>
-
-        </div>
-
-    </div>
-
-</section>
-
-<?php endif; ?>
-
-
 <!-- =======================================================
      ABOUT SECTION
 ======================================================== -->
@@ -2088,6 +2000,91 @@ require_once __DIR__ . '/includes/navbar.php';
     </div>
 
 </section>
+
+<!-- =======================================================
+     COMPANY STATS
+======================================================== -->
+
+<?php if (!empty($companyStats)): ?>
+
+<section
+    class="stats-section"
+>
+
+    <div class="container">
+
+        <div
+            class="stats-wrapper"
+        >
+
+            <?php foreach (
+                $companyStats
+                as $stat
+            ): ?>
+
+                <?php
+
+                $number =
+                    trim(
+                        (string)
+                        (
+                            $stat['number_value']
+                            ?? ''
+                        )
+                    );
+
+                $label =
+                    trim(
+                        (string)
+                        (
+                            $stat['label']
+                            ?? ''
+                        )
+                    );
+
+                if (
+                    $number === ''
+                ) {
+                    $number = '0';
+                }
+
+                ?>
+
+                <div
+                    class="stat-item"
+                    data-aos="fade-up"
+                >
+
+                    <span
+                        class="stat-number"
+                        data-counter="<?= e(
+                            $number
+                        ); ?>"
+                    >
+                        <?= e(
+                            $number
+                        ); ?>
+                    </span>
+
+                    <span
+                        class="stat-label"
+                    >
+                        <?= e(
+                            $label
+                        ); ?>
+                    </span>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    </div>
+
+</section>
+
+<?php endif; ?>
 
 
 <!-- =======================================================
