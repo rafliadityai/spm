@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/strprtsmtr01/beta.starpartsmotor.com/
+    - /usr/bin/rsync -a --exclude='.git/' --exclude='.cpanel.yml' --exclude='config.local.php' --exclude='config/config.local.php' ./ $DEPLOYPATH
